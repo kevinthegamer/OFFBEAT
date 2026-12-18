@@ -11,8 +11,29 @@ const KINGS="King's Court"
 let ladder=false,run=null
 const goalText=()=>run?KINGS+'  '+(run.round+1)+'/'+roster.length:'First to '+target
 const sound=mixDesk()
+function graphicsError(){
+ show('loading',true)
+ $('loading').innerHTML='<span>This game needs WebGL 2. Open it in your browser with graphics acceleration on.</span><button class="go">Try again</button>'
+ const retry=$('loading').querySelector('button')
+ retry.onclick=()=>location.reload()
+ retry.focus()
+}
+const canvas=$('court')
 let tv
-try{tv=broadcast($('court'))}catch(e){text('loading','WebGL 2 unavailable. Try Chrome with graphics acceleration.');throw e}
+try{
+ // Request the same context as the renderer before Three installs its error logger.
+ if(canvas.getContext('webgl2',{antialias:false,powerPreference:'high-performance'}))tv=broadcast(canvas)
+}catch(error){console.warn('Unable to start the court',error)}
+if(tv)boot()
+else graphicsError()
+
+function boot(){
+canvas.addEventListener('webglcontextlost',()=>{
+ cancelAnimationFrame(frameId)
+ flush()
+ sound.mood('paused')
+ graphicsError()
+})
 let tape=[],highlight=[],playing=false,reviewTime=0,paused=false,practice=false
 let target=11,game,view,keys=new Set(),stick=null,tx=0,tz=0,hold=false,shot=false,cross=false,touch=matchMedia('(pointer:coarse)').matches
 function flush(){
@@ -320,7 +341,9 @@ function animate(now){
   tv.draw(view,dt)
  }
  hud()
- requestAnimationFrame(animate)
+ frameId=requestAnimationFrame(animate)
 }
 if(COURT_REVIEW&&location.hash==='#test')window.courtQA={get run(){return run},get game(){return game},tv,get view(){return view},get tape(){return tape}}
-show('loading',false);requestAnimationFrame(animate)
+show('loading',false)
+let frameId=requestAnimationFrame(animate)
+}
