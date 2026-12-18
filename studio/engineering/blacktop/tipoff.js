@@ -143,7 +143,7 @@ function panel(){
  const stops=guards.filter(p=>!p.points).length,rights=game.log.filter(p=>p.correct).length
  $('copy').innerHTML=(run?ladderLine(end,won):'')+(end?
   '<p><b>'+my.filter(p=>p.points).length+' / '+my.length+'</b> field goals &nbsp; · &nbsp; <b>'+stops+'</b> '+(stops===1?'stop':'stops')+'</p>'+
-  '<p><b>'+rights+'</b> '+(rights===1?'right answer':'right answers')+' &nbsp; · &nbsp; <b>'+game.style+'</b> style points</p>'+(best!==null?'<p>Best style '+(run?'in '+KINGS:'to '+target)+'&nbsp; <b>'+best+'</b></p>':'')+(game.quip?'<p><i>“'+game.quip+'”</i> &nbsp;— '+game.rival.name+'</p>':''):
+  '<p><b>'+rights+'</b> '+(rights===1?'right answer':'right answers')+' &nbsp; · &nbsp; <b>'+game.style+'</b> style points</p>'+(best!==null?'<p>Personal best &nbsp; <b>'+best+'</b> style points</p>':'')+(game.quip?'<p><i>“'+game.quip+'”</i> &nbsp;— '+game.rival.name+'</p>':''):
   hints()+'<p><b>'+game.rival.name.toUpperCase()+'</b> &nbsp;<span id="rivalStyle">'+game.rival.tendency+'</span> <span id="rivalWeak">'+game.rival.weakness+'</span></p>'+(practice?'<p>Free court gives you the ball back after each shot. No shot clock.</p>':''))
  $('panel').scrollTop=0
  const longPanel=$('panel').scrollHeight>$('panel').clientHeight

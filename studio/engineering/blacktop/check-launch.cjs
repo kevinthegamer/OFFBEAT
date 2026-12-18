@@ -81,6 +81,7 @@ async function play(browser, url, device, answers) {
   assert.match(result, /3 right answers/)
   const best = result.match(/(\d+) style points/)?.[1]
   assert(Number(best) > 0, 'Missing style points in scorecard')
+  assert.equal(result.match(/Personal best\s+(\d+) style points/)?.[1], best)
   if (process.env.LAUNCH_SHOTS) {
     const path = join(process.env.LAUNCH_SHOTS, engine + '-' + device + '.png')
     await page.screenshot({path, animations: 'disabled'})
