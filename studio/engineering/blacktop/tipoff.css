@@ -1,6 +1,6 @@
-@font-face{font-family:Poster;src:url(ANTON) format('woff2')}
-@font-face{font-family:Cond;src:url(CONDENSED) format('woff2')}
-@font-face{font-family:Body;src:url(BARLOW) format('woff2')}
+@font-face{font-display:swap;font-family:Poster;src:url(ANTON) format('woff2')}
+@font-face{font-display:swap;font-family:Cond;src:url(CONDENSED) format('woff2')}
+@font-face{font-display:swap;font-family:Body;src:url(BARLOW) format('woff2')}
 :root{--gold:#ffd52a;--cream:#fff0cf;--ink:#130f18;--teal:#4ce8ce;--red:#ff7741;--edge:clamp(15px,2.7vw,60px);color:var(--cream);font:clamp(15px,2.25vmin,28px)/1.14 Body,Arial,sans-serif;background:var(--ink);color-scheme:dark;user-select:none}
 *{box-sizing:border-box}
 html,body,#shell,#court,#grade{margin:0;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -94,7 +94,7 @@ h2{font:2.04em/1.11 Cond;margin:.27em 0}
 #replay{position:absolute;inset:4%;display:flex;justify-content:space-between;align-items:flex-start}
 #replay>b{background:#be3728;color:white}
 #overlay,#loading{position:absolute;inset:0;background:#190f1e9e;display:grid;place-items:center;z-index:8}
-#loading{font:1.3em Body;background:#1d1421;text-align:center;align-content:center;gap:1em;padding:6vw}
+#loading{font:1.3em Cond;background:#1d1421;text-align:center;align-content:center;gap:1em;padding:6vw}
 #loading span{max-width:28em}
 #panel{width:min(92vw,26rem);padding:1.54em;border-top:.37em solid var(--gold);max-height:94dvh;overflow:auto;touch-action:pan-y}
 #panel h2{font:2.9em/1.15 Poster;text-transform:uppercase;transform:skew(-8deg)}
