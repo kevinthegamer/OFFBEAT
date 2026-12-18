@@ -1,0 +1,25 @@
+{
+  "name": "offbeat-blacktop-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-game.cjs",
+    "test": "node --test check-game.js check-rivals.js check-courtside.js && node check-framing.cjs && node check-composition.cjs && node check-desk.cjs && node check-match.cjs",
+    "test:kings": "node check-kings.cjs",
+    "test:hands": "node check-hands.cjs",
+    "test:creators": "node check-creators.cjs",
+    "record:creators": "node record-creators.cjs",
+    "record": "node record-game.cjs",
+    "test:regulation": "node check-regulation.cjs",
+    "test:review": "node check-match-review.cjs",
+    "record:turnover": "node record-game.cjs --turnover",
+    "record:sheets": "node character-sheets.cjs",
+    "record:showcase": "node record-game.cjs && node record-creators.cjs && node record-game.cjs --features && node cut-reel.cjs && node bake-review.cjs",
+    "test:rules": "node --test check-game.js check-rivals.js check-courtside.js ../../../court/tests/*.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fast-check": "5.0.0",
+    "playwright": "1.66.0"
+  }
+}

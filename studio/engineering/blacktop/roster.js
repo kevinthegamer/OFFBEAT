@@ -1,0 +1,47 @@
+// Original creator roster. Check is the original rival; the rest are fictional streamer challengers.
+// Line keys map 1:1 to what just happened; the rival is always the speaker.
+// make: you scored. stop: your shot missed. reject: they blocked you.
+// score/three: they scored. miss: they missed. blocked: you blocked them. stolen: you took it.
+export const roster=[
+ {id:'check',name:'Check',tag:'The Original',style:'Steady two-way grinder',color:'#bf4723',number:'3',
+  tendency:'Balanced drives, patient shading. Remembers the lane you last scored in.',
+  weakness:'Bites on a fresh crossover.',
+  lines:{make:['Fine. Write it down.','Good. Now do it twice.'],stop:['Back to the top.','Rim had an opinion.'],
+   reject:['Not on my court.','Saw it coming.'],score:['Same move. Still works.','Baseline business.'],
+   three:['Old legs, same range.','Long one. Count it.'],miss:['Fine. Your ball.','Shot was honest. Rim was not.'],
+   blocked:['Clean. I will allow it.','Fair. That was ball.'],stolen:['Loose handle. My fault.','Yeah, I felt that.'],
+   lose:['You earned that one.'],win:['Steady wins the long game.']}},
+ {id:'dash',name:'Dash',tag:'IRL speed streamer',style:'Blasts down the lane',color:'#b6f23a',number:'11',
+  tendency:'Bursts toward the rim in the first two seconds, then slows. Crowds you on defense.',
+  weakness:'Survive the burst. A fresh crossover leaves him reaching longer.',
+  lines:{make:['Okay. Pausing the timer.','That one goes in the VOD.'],stop:['Next split.','Reset. Run it again.'],
+   reject:['Swat. No time for that.','Fast hands, slow edit.'],score:['Split timer: personal best.','Two, in a hurry.'],
+   three:['Pulled up. Surprised myself.','Sometimes I stop running.'],miss:['Legs left the stream early.','Need a water break. Quick one.'],
+   blocked:['Ran right into that.','Fair. Very fair.'],stolen:['Dropped it mid-sprint.','Gone. Like my cardio.'],
+   lose:['Ran the whole route, lost the race.'],win:['Fastest finish on the court.']}},
+ {id:'mirror',name:'Mirror',tag:'Fashion photographer',style:'Stepback jumpers',color:'#7a4fd0',number:'24',
+  tendency:'Drifts to the wing, then steps back away from you. Plays off you on defense.',
+  weakness:'Stay attached through the stepback. On offense the open jumper is there.',
+  lines:{make:['Fine. That angle works.','Got it. Unflattering, but got it.'],stop:['Out of focus. Retake.','Bad angle. Next.'],
+   reject:['Not in my frame.','Retake. Without that.'],score:['Hold that pose. Perfect light.','Got the angle and the bucket.'],
+   three:['Wide shot. Holds up.','Golden hour three.'],miss:['Overexposed. Moving on.','Faded right out of frame.'],
+   blocked:['You photobombed that.','Rude. Good, but rude.'],stolen:['Lens cap was off. Ball was not.','Candid. I hate candid.'],
+   lose:['Fine. You get the cover shot.'],win:['That is the cover shot.']}},
+ {id:'fuse',name:'Fuse',tag:'Stunt challenger',style:'Attacks the rim',color:'#ff7a1a',number:'00',
+  tendency:'Goes straight at the rim, no crossovers. Sags into the paint on defense.',
+  weakness:'Plant on his line early. On offense, his sag leaves room outside.',
+  lines:{make:['Respect. No helmet either.','Clean landing. Annoying.'],stop:['Crash pad was the rim.','Bail. Reset the ramp.'],
+   reject:['Wall ride. Denied.','Nobody gets past the paint.'],score:['Stunt landed. Crowd stays.','Through the front door.'],
+   three:['Did not plan that. Counts.','Off the ramp, from deep.'],miss:['Crashed, but committed.','All engine, no brakes.'],
+   blocked:['Hit the wall. Noted.','That is going in the fail reel.'],stolen:['Lost it mid-send.','Bailed. Hands first.'],
+   lose:['Wiped out. Worth it.'],win:['Full send, full result.']}},
+ {id:'rewind',name:'Rewind',tag:'Deadpan clip editor',style:'Hesitates and hits threes',color:'#d8a531',number:'88',
+  tendency:'Hesitates up top, then steps out for a delayed three. Reacts a beat late on defense.',
+  weakness:'Close out during the hesitation and the three is guarded. Drive past his late read.',
+  lines:{make:['Fine. Leaving that in.','Keeping it. Reluctantly.'],stop:['Cut. Back to one.','That take is not going in.'],
+   reject:['Trimmed.','Removed in post.'],score:['Clean take. Print it.','Frame-perfect.'],
+   three:['Waited for it. Worth it.','Held the frame. Printed.'],miss:['Bad take. Deleting it.','Off by a frame.'],
+   blocked:['Blooper reel.','Do not clip that.'],stolen:['Dropped frames.','That was not in the script.'],
+   lose:['Final cut is yours.'],win:['That is a wrap.']}}
+]
+export function rival(id){return roster.find(r=>r.id===id)||roster[0]}

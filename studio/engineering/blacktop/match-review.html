@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blacktop match review — OFFBEAT TV</title>
+<style>
+@font-face{font-family:Poster;src:url(../../../court/vendor/anton-latin-400-normal.woff2)}
+@font-face{font-family:Cond;src:url(../../../court/vendor/barlow-condensed-latin-800-normal.woff2)}
+:root{--gold:#ffd52a;--cream:#fff0cf;--ink:#130f18;--teal:#4ce8ce;--line:#483844;--panel:#281f2b;color-scheme:dark;background:var(--ink);color:var(--cream);font:16px/1.3 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,1440px)}
+button,a,select,h1,h2,figcaption,.captions{font:18px/1.15 Cond,Impact,sans-serif;text-transform:uppercase;letter-spacing:.035em}
+button,a,select{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:transparent;color:inherit;border:0;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:hover,a:hover,select:hover{color:var(--gold)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+svg{width:1.1em;height:1.1em}
+header,.brand,.tools,.modes,.source,.captions,figcaption,.play{display:flex;align-items:center}
+header{gap:24px;border-bottom:1px solid var(--line);padding:14px 5px}
+.brand,h1,h2,.play{transform:skew(-9deg);margin:0}
+.brand{font:26px/1 Poster,Impact,sans-serif;gap:3px}
+.brand svg{height:1.35em;transform:skew(9deg)}
+.brand span,h2{color:var(--gold)}
+h1{font-size:24px;border-left:2px solid var(--line);padding-left:24px}
+header a:first-of-type{margin-left:auto}
+.play{background:var(--gold);color:var(--ink);padding:0 20px;gap:10px;font-size:21px}
+.play:hover{background:var(--cream);color:var(--ink)}
+.tools,.captions,figcaption{justify-content:space-between;gap:8px}
+.tools{margin:14px auto;gap:10px}
+.tools>.modes{margin-left:auto}
+.source .modes{background:transparent}
+.source .modes [aria-pressed=true]{background:var(--teal)}
+.source{gap:10px}
+[hidden]{display:none!important}
+select,.modes{background:var(--panel)}
+select{padding:0 10px}
+select option{background:var(--panel)}
+.modes button{padding:0 14px;gap:8px}
+.modes [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#compare{margin:auto;max-width:max(52rem,105vh)}
+#compare.side{max-width:none}
+.stage{display:grid;position:relative;background:#080609;overflow:hidden;--split:50%}
+.stage img{grid-area:1/1/2/2;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;position:absolute}
+.stage:before{content:"";grid-area:1/1;aspect-ratio:16/9;width:100%}
+.solo .stage:before{aspect-ratio:3/2}
+#art{clip-path:inset(0 calc(100% - var(--split)) 0 0);z-index:1}
+.side .stage{grid-template-columns:1fr 1fr;gap:6px}
+.side #art{clip-path:none}
+.side #shot{grid-area:1/2/2/3}
+.side input,.side .handle{display:none}
+#divider{position:absolute;inset:0;z-index:3;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+#divider::-webkit-slider-thumb{appearance:none;width:1px}
+#divider::-moz-range-thumb{width:1px}
+.handle{position:absolute;z-index:2;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);background:var(--cream);box-shadow:0 0 3px #000}
+.handle svg{position:absolute;width:40px;height:40px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--cream);color:var(--ink);box-shadow:0 2px 6px #0006}
+input:focus-visible+.handle{background:var(--gold)}
+input:focus-visible+.handle svg{background:var(--gold);outline:3px solid white}
+.stage:focus-within{outline:2px solid var(--gold)}
+.captions{padding:9px 0;font-size:17px}
+.captions a{min-height:32px;font-size:inherit;gap:7px}
+.captions a:last-child{color:var(--teal);text-align:right}
+.captions a:hover{text-decoration:underline}
+.captions small{font:14px system-ui,sans-serif;text-transform:none;color:#d5c8ce;letter-spacing:0}
+#frames{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:8px auto 24px}
+#frames button{display:block;position:relative;padding:0;background:var(--panel);font-size:16px;line-height:30px}
+#frames img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080609}
+#frames button[aria-pressed=true]{color:var(--ink);background:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+#frames .study:before{content:"Study";position:absolute;top:0;left:0;background:var(--ink);color:var(--gold);padding:2px 6px;font:13px/1.1 Cond,Impact,sans-serif;letter-spacing:.04em}
+#frames [disabled]{opacity:.5;cursor:default}
+#film{border-top:1px solid var(--line);padding:20px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+h2{grid-column:1/-1;font-size:24px}
+figure{margin:0;min-width:0}
+.lineup{grid-column:1/-1}
+.lineup img{display:block;width:100%;height:auto;background:#080609}
+#film figcaption{flex-wrap:wrap;gap:0 8px}
+#film p{margin:0 0 8px;font-size:15px;color:#d5c8ce}
+#film p a{font-size:16px;color:var(--teal)}
+#film:target{scroll-margin-top:12px}
+figcaption a{font-size:15px;gap:6px;color:#d5c8ce}
+@media(max-width:920px){
+ #frames{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .captions small{display:none}
+ .modes button{font-size:16px;padding:0 9px;white-space:nowrap}
+ select{font-size:16px}
+ header{gap:14px}
+ h1{font-size:20px;padding-left:14px}
+}
+@media(max-width:680px){
+ header{flex-wrap:wrap;padding:8px 4px;gap:6px 14px}
+ h1{order:4;width:100%;border:0;padding:4px 0}
+ .brand{font-size:21px}
+ .play{font-size:17px;padding:0 12px;gap:4px}
+ .tools{display:grid;grid-template-columns:1fr auto;margin:10px 0;gap:5px}
+ .source{display:contents}
+ .source .modes{grid-column:1/-1}
+ .source button,.previous .tools>.modes button{flex:1}
+ .previous .tools>.modes{grid-column:1/-1;margin:0}
+ .tools>.modes{grid-column:2}
+ #frames .study:before{font-size:10px;padding:1px 3px}
+ .captions a{max-width:49%;text-wrap:balance}
+ select,.modes button,header a{font-size:15px;padding:0 8px}
+ .modes svg{display:none}
+ .captions{font-size:14px;padding:2px 0}
+ .captions a{min-height:44px}
+ #frames{gap:6px}
+ #frames button{font-size:13px;line-height:26px;letter-spacing:0}
+ #film{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:370px){
+ header{gap:6px}
+ header a:first-of-type{font-size:13px;padding:0}
+ .play{font-size:15px;padding:0 9px}
+ #frames button{font-size:12px;letter-spacing:-.02em}
+ .brand{font-size:18px}
+ select,.modes button{font-size:14px;padding:0 5px}
+ .captions{font-size:13px;letter-spacing:0}
+}
+#feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,24%,300px);gap:20px;align-items:start}
+#feature figcaption{color:var(--gold)}
+#chapters{display:grid;align-content:start;gap:4px;margin:0;padding:0}
+#chapters button,.cast button{background:#251c27;justify-content:flex-start;border:0;padding:9px 13px;gap:14px;font-size:17px;text-align:left}
+#chapters button[aria-current=true],.cast button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#chapters span,.cast span{font:14px/1.3 Cond,sans-serif;color:var(--teal);letter-spacing:.04em}
+#chapters button[aria-current=true] span,.cast button[aria-pressed=true] span{color:#4d2919}
+#sheets{grid-column:1/-1;scroll-margin-top:15px;margin:8px 0 18px}
+.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:9px 0}
+.cast button{justify-content:center}
+#sheetlink{display:block}
+#sheetlink img{display:block;width:100%;height:auto}
+#sheets figcaption{flex-wrap:wrap}
+#sheets figcaption a{color:var(--teal)}
+:is(#drive,#newplays){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+:is(#drive,#newplays) img{display:block;width:100%}
+:is(#drive,#newplays) a:has(img){display:block}
+:is(#drive,#newplays) figcaption a{color:var(--teal)}
+@media (max-width:920px){
+ #feature{grid-template-columns:1fr;gap:0}
+ #chapters{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+ #chapters button,.cast button{font-size:15px;padding:6px 8px;gap:8px}
+ .cast{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(#drive,#newplays){grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:540px){
+ #chapters button{font-size:14px}
+ #chapters span{font-size:13px}
+ header .sheetNav{display:none}
+}
+#motion{grid-column:1/-1;scroll-margin-top:12px}
+#motion .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.moment{aspect-ratio:16/9;overflow:hidden;position:relative}
+.moment img{position:absolute;display:block;max-width:none;width:400%;height:600%;top:0;left:0}
+#motion figcaption{margin:5px 0 3px;min-height:24px}
+#motion figure+figure figcaption{color:var(--teal)}
+#stepper{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+#stepper button{width:46px;color:var(--gold);font:23px Arial;background:#251c27}
+#stepper input{flex:1;min-width:30px;cursor:pointer;accent-color:var(--gold);height:38px}
+#stepper output{font:18px Cond,sans-serif;text-transform:uppercase;min-width:160px;text-align:right;color:var(--gold)}
+@media(max-width:660px){
+ #motion .pair{grid-template-columns:1fr;gap:3px}
+ #stepper{gap:7px;flex-wrap:wrap}
+ #stepper output{flex-basis:100%;text-align:center}
+}
+#alignment{grid-column:1/-1;scroll-margin-top:14px}
+#alignment .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#alignment figure{position:relative}
+#alignment img{display:block;width:100%;aspect-ratio:16/9}
+#alignment svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#alignment figcaption{position:absolute;bottom:6px;left:8px;background:#140f17de;color:var(--cream);padding:6px 11px;font-size:14px}
+#alignment .measure{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:9px}
+#alignment select{max-width:100%}
+#delta{font:18px Cond,sans-serif;color:var(--teal)}
+#delta.out{color:var(--gold)}
+@media(max-width:700px){#alignment .pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 48" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="2.7" fill="none"><path d="M8 46L20 15 32 46M13 31L28 38M27 31L12 38M16 25H24"/>
+  <path stroke="#ffca33" d="M14 20A8 8 0 1 1 26 20M10 23A13 13 0 1 1 30 23"/></g><circle fill="currentColor" cx="20" cy="14" r="3"/>
+ </svg>OFFBEAT <span>TV</span></div>
+ <h1>Blacktop match review</h1>
+ <a class="sheetNav" href="#sheets">Model sheets</a>
+ <a href="#film">Game film</a>
+ <a href="Blacktop.html" class="play">Play 1v1<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4L10 12 3 20M12 4L19 12 12 20" stroke="currentColor" stroke-width="4" fill="none"/></svg></a>
+</header>
+<main>
+ <section id="compare" aria-label="Compare game frames">
+  <div class="tools">
+   <div class="source">
+    <div class="modes" role="group" aria-label="Compare with">
+     <button id="target" aria-pressed="true">Art reference</button>
+     <button id="previous" aria-pressed="false">Before / After</button>
+    </div>
+    <select id="reference" aria-label="Art reference">
+     <option value="pair">Two-shot</option>
+     <option value="solo">Solo</option>
+    </select>
+   </div>
+   <div class="modes" role="group" aria-label="Comparison view">
+    <button aria-pressed="true" id="wipe"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3H8V17H1ZM11 1H13V19H11ZM15 3H19V17H15Z"/></svg>Wipe</button>
+    <button aria-pressed="false" id="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3H9V17H1ZM11 3H19V17H11Z"/></svg>Side by side</button>
+   </div>
+  </div>
+  <div class="stage">
+   <img id="art" alt="">
+   <img id="shot" alt="">
+   <input type="range" min="0" max="100" value="50" aria-label="Reference visible from left" id="divider">
+   <span class="handle" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M15 14L9 20L15 26M25 14L31 20L25 26" stroke="currentColor" stroke-width="3" fill="none"/></svg></span>
+  </div>
+  <div class="captions" aria-live="polite">
+   <a id="original" title="Open reference image"></a>
+   <small>Drag the divider or use the arrow keys</small>
+   <a id="capture" title="Open captured frame"></a>
+  </div>
+ </section>
+ <div id="frames" role="group" aria-label="Select a frame"></div>
+ <section id="film" aria-label="Game film">
+  <h2>Gameplay reel</h2>
+  <div id="feature">
+   <figure>
+    <video id="showcase" controls playsinline preload="metadata" src="proof/showcase.mp4" poster="proof/game-court.jpg" aria-label="Blacktop gameplay highlights"></video>
+    <figcaption>Offbeat TV · Highlights <a href="proof/showcase.mp4">Open MP4 ↗</a></figcaption>
+    <p>Captured in the playable build with scripted input. Cut for pace. The full game below runs without cuts.</p>
+   </figure>
+   <div id="chapters" role="group" aria-label="Jump to a play"></div>
+  </div>
+  <div id="alignment">
+    <h2>Sideline study · archived</h2>
+    <div class="pair">
+     <figure><img src="../../art/rivals-court.png" alt="Approved court composition"><figcaption>Art reference</figcaption></figure>
+     <figure><img src="proof/game-aligned.jpg" alt="Earlier sideline camera before the return to the high angle"><figcaption>Sideline · 1.47 s</figcaption></figure>
+    </div>
+    <div class="measure"><select id="point" aria-label="Inspect a landmark"></select><output id="delta" for="point"></output></div>
+    <p id="rangeNote"></p>
+    <p>Both views use the same 3% guide box. Yellow marks the reference. Teal marks the game. Body left and right follow the screen. This archived shot used the old sideline view. The current match uses the higher rear camera. Twelve positions come from the game geometry. The three background marks and all reference points were placed by eye.</p>
+  </div>
+  <div id="motion">
+   <h2>One drive, frame by frame</h2>
+   <div class="pair">
+    <figure><div class="moment"><img src="proof/previous/drive-sheet.jpg" alt="Previous build at the selected instant"></div><figcaption>Before · Sideline</figcaption></figure>
+    <figure><div class="moment"><img src="proof/drive-sheet.jpg" alt="New build at the same instant"></div><figcaption>Current game</figcaption></figure>
+   </div>
+   <div id="stepper">
+    <button id="stepBack" aria-label="Previous sample">←</button>
+    <input type="range" id="sample" min="1" max="24" value="15" aria-label="Drive sample">
+    <button id="stepNext" aria-label="Next sample">→</button>
+    <output id="momentLabel" for="sample"></output>
+   </div>
+   <p>Drag to compare the same input at 24 moments, from the first bounce to the landing. The court cameras are live. The scoreboard and quiz are hidden for this study.</p>
+  </div>
+  <div id="sheets">
+   <h2>Character model sheets</h2>
+   <div class="cast" id="cast" role="group" aria-label="Select a character"></div>
+   <figure>
+    <a id="sheetlink" href="proof/sheets/seven.jpg" aria-label="Open selected sheet at full size"><img id="model" width="3200" height="2240" src="proof/sheets/seven.jpg" alt="Seven · turnarounds, pose and details"></a>
+    <figcaption><span id="modelTitle">Seven · #7</span><a href="proof/sheets/seven.jpg" id="fullsize">Open full size ↗</a></figcaption>
+    <p>The same 3D models used on court, under neutral light. Compare the stance, hairline, kit and shoes as the player turns.</p>
+   </figure>
+  </div>
+  <div id="drive">
+    <figure>
+     <a href="proof/drive-sheet.jpg"><img src="proof/drive-sheet.jpg" alt="A crossover, drive, dunk and landing in 24 frames"></a>
+     <figcaption>Drive study <a href="proof/drive-sheet.jpg">All 24 frames ↗</a></figcaption>
+     <p>Hold Shift and W, then tap X to try the same drive. Check learns from your last scoring lane.</p>
+    </figure>
+    <figure>
+     <a href="proof/game-script.jpg"><img src="proof/game-script.jpg" alt="Referee reading the printout next to the Script Machine"></a>
+     <figcaption>Script Department <a href="proof/game-script.jpg">Open frame ↗</a></figcaption>
+     <p>Stay planted, call for the shot right away and get three answers right in a row. Watch the referee check the paperwork.</p>
+    </figure>
+  </div>
+  <div id="newplays">
+   <figure>
+    <a href="proof/hands.jpg"><img src="proof/hands.jpg" alt="Twelve frames of first-person defensive hand movement"></a>
+    <figcaption>Defense · Contest and reach <a href="proof/hands.jpg">Open sequence ↗</a></figcaption>
+    <p>Hold Space to raise your hands. Tap X to reach for the ball as it drops.</p>
+   </figure>
+   <figure>
+    <a href="proof/ladder.jpg"><img src="proof/ladder.jpg" alt="King’s Court selected on the title screen"></a>
+    <figcaption>King’s Court · Solo <a href="Blacktop.html">Play ↗</a></figcaption>
+    <p>Select King’s Court and Play ladder. Beat all five opponents in order. Each game is first to five. Lose once and you start again with Check.</p>
+    <figcaption><a href="proof/ladder-loss.jpg">Loss and restart ↗</a><a href="proof/crowned.jpg">Crowned ↗</a></figcaption>
+   </figure>
+  </div>
+  <h2>Tonight’s rivals</h2>
+  <figure class="lineup">
+   <img src="proof/roster.jpg" width="1400" height="560" alt="Five in-game models from left to right. Check in red, Dash in black and lime, Mirror in purple, Fuse in blue and Rewind in plum.">
+   <figcaption>Roster · In-engine portraits <a href="proof/roster.jpg">Open lineup</a></figcaption>
+   <p>On the title screen, use the left and right arrows to pick your matchup. How to Play gives you a scouting report on your opponent.</p>
+  </figure>
+  <h2>Game film</h2>
+  <figure>
+   <video controls playsinline preload="metadata" src="proof/creators.mp4" poster="proof/creator-cover.jpg" aria-label="Dash, Mirror, Fuse and Rewind scoring against a first-person defender"></video>
+   <figcaption>Creator highlights <a href="proof/creators.mp4">Open MP4</a></figcaption>
+   <p>Four CPU possessions from the defender’s view. The reel skips the trivia pauses so you can compare the moves and celebrations.</p>
+  </figure>
+  <figure>
+   <video controls playsinline preload="metadata" src="proof/blacktop.mp4" poster="proof/game-court.jpg" aria-label="Complete match"></video>
+   <figcaption>Full game · First to five <a href="proof/blacktop.mp4">Open MP4</a></figcaption>
+  </figure>
+  <figure class="lineup">
+   <video controls playsinline preload="metadata" src="proof/turnover.mp4" poster="proof/game-steal.jpg" aria-label="Missed shot, defensive steal and shot clock turnover"></video>
+   <figcaption>Change of possession <a href="proof/turnover.mp4">Open MP4</a></figcaption>
+   <p>One uncut sequence. A wrong answer costs Seven the shot. He wins the ball back with a steal and a correct answer, then lets the 14-second clock expire.</p>
+  </figure>
+  <figure>
+   <video controls playsinline preload="metadata" src="proof/wing-cuts.mp4" poster="proof/game-wing.jpg" aria-label="Wing camera cuts"></video>
+   <figcaption>Wing camera cuts <a href="proof/wing-cuts.mp4">Open MP4</a></figcaption>
+  </figure>
+  <figure>
+   <video controls playsinline loop muted preload="metadata" src="proof/game-cadence.mp4" aria-label="Identical input with four character animation rates"></video>
+   <figcaption>Pose timing · 40, 45, 48 and 60 Hz <a href="proof/game-cadence.mp4">Open MP4</a></figcaption>
+   <p>One crossover and dunk, sampled four ways on a simulated 60 Hz display. The game uses 40 poses per second. <a href="proof/game-cadence.json">Measured frame times</a></p>
+  </figure>
+ </section>
+</main>
+<script>
+const get = id => document.getElementById(id)
+const marks=/*landmarks*/[["Ball center",[147,377],[155,374]],["Rim center",[836,96],[823,96]],["Seven · head",[293,211],[296,209]],["Seven · left shoulder",[228,230],[240,233]],["Seven · right shoulder",[316,243],[325,242]],["Seven · left foot",[133,474],[134,458]],["Seven · right foot",[382,444],[397,439]],["Check · head",[586,222],[592,212]],["Check · left shoulder",[584,247],[602,237]],["Check · right shoulder",[645,243],[653,232]],["Check · left foot",[548,422],[563,432]],["Check · right foot",[747,459],[766,469]],["Water tank center",[184,49],[185,49]],["Fence corner at horizon",[529,181],[518,183]],["Wall edge at fence",[749,160],[750,158]]]/*end landmarks*/
+const layers=[...document.querySelectorAll('#alignment figure')].map(figure=>{
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 960 540')
+ svg.setAttribute('aria-hidden','true')
+ figure.append(svg)
+ return svg
+})
+const inside=([,a,b])=>Math.abs(a[0]-b[0])<=28.8&&Math.abs(a[1]-b[1])<=16.2
+get('rangeNote').textContent=marks.filter(inside).length+' of '+marks.length+' positions fall inside the guide. Select a point to inspect the distance and direction of its offset.'
+marks.forEach(([name],i)=>get('point').add(new Option(name+(inside(marks[i])?'':' · outside'),String(i))))
+function locate(){
+ const item=marks[Number(get('point').value)]
+ if(!item)return
+ const [,a,b]=item
+ for(const [i,[x,y]] of [a,b].entries()){
+  layers[i].innerHTML='<rect x="'+(a[0]-28.8)+'" y="'+(a[1]-16.2)+'" width="57.6" height="32.4" stroke-width="2" stroke="#ffdc36" fill="#10091633"/><circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(i?'#56f8d3':'#ffdc36')+'" stroke="#17101a" stroke-width="3"/>'
+ }
+ const axis=(n,d,low,high)=>n?(Math.abs(n)*100/d).toFixed(1)+'% '+(n<0?low:high):'aligned'
+ get('delta').textContent=axis(b[0]-a[0],960,'left','right')+'  ·  '+axis(b[1]-a[1],540,'up','down')
+ get('delta').classList.toggle('out',!inside(item))
+}
+get('point').onchange=locate
+locate()
+const sample=get('sample')
+function scrub(){
+ const n=Number(sample.value),i=n-1
+ for(const img of document.querySelectorAll('.moment img')){
+  img.style.transform='translate('+(-(i%4)*25)+'%,'+(-Math.floor(i/4)*100/6)+'%)'
+ }
+ const move=n<=4?'Dribble':n<=10?'Crossover':n<=16?'Drive':n<=21?'Dunk':'Landing'
+ get('momentLabel').textContent=String(n).padStart(2,'0')+' / 24 · '+move
+ get('stepBack').disabled=n===1
+ get('stepNext').disabled=n===24
+}
+sample.oninput=scrub
+get('stepBack').onclick=()=>{sample.stepDown();scrub()}
+get('stepNext').onclick=()=>{sample.stepUp();scrub()}
+scrub()
+const references = {
+ pair:['rivals-court','Two-shot','Teal 7 dribbles opposite red 3 at sunset'],
+ solo:['07-a','Solo','Close view of teal 7 dribbling at sunset']
+}
+const frames = [
+ ['pose','Two-shot','Controlled study','pair'],
+ ['solo','Solo','Controlled study','solo'],
+ ['cover','Title','Game screen'],
+ ['court','Court','Live game','pair'],
+ ['defense','Defense','Live game'],
+ ['contest','Contest','Live game'],
+ ['left','Left wing','Live game'],
+ ['return','Center','Live game'],
+ ['wing','Right wing','Live game'],
+ ['final','Final','Game screen']
+]
+const reference = get('reference'), divider = get('divider'), compare = get('compare')
+let selected = frames.findIndex(([id]) => id==='court'), previous = false
+function showFrame(){
+ const [id,name,kind] = frames[selected]
+ const [file,refName,alt] = references[reference.value]
+ const subject = kind+' · '+name
+ const shot = 'game-'+id+'.jpg'
+ const left = previous ? 'Before · '+subject : 'Reference · '+refName
+ const right = previous ? 'After · '+subject : subject
+ get('art').src = get('original').href = previous ? 'proof/previous/'+shot : '../../art/'+file+'.png'
+ get('art').alt = previous ? left : alt
+ get('original').textContent = left
+ get('original').title = previous ? 'Open previous build frame' : 'Open reference image'
+ get('shot').src = get('capture').href = 'proof/'+shot
+ get('shot').alt = get('capture').textContent = right
+ get('capture').title = 'Open current build frame'
+ compare.classList.toggle('solo',previous ? id==='solo' : reference.value==='solo')
+ divider.setAttribute('aria-label', previous ? 'Previous build visible from left' : 'Reference visible from left')
+ updateDivider()
+}
+reference.onchange = showFrame
+function setSource(before){
+ previous = before
+ get('target').setAttribute('aria-pressed',!previous)
+ get('previous').setAttribute('aria-pressed',previous)
+ compare.classList.toggle('previous',previous)
+ reference.hidden = previous
+ showFrame()
+}
+get('target').onclick = () => setSource(false)
+get('previous').onclick = () => setSource(true)
+function selectFrame(index){
+ selected = index
+ const paired = frames[index][3]
+ if(paired) reference.value = paired
+ showFrame()
+ buttons.forEach((button,i) => button.setAttribute('aria-pressed',i===index))
+}
+const buttons = frames.map(([id,name,kind],i) => {
+ const button = document.createElement('button'), image = new Image()
+ image.alt = ''
+ image.onerror = () => {
+  image.style.visibility = "hidden"
+  button.disabled = true
+  button.title = 'Capture unavailable'
+  const fallback = buttons.findIndex(b => !b.disabled)
+  if(selected===i && fallback>=0) selectFrame(fallback)
+ }
+ image.src = 'proof/game-'+id+'.jpg'
+ button.append(image,name)
+ if(kind==='Controlled study') button.classList.add('study')
+ button.setAttribute('aria-label',kind+' · '+name)
+ button.onclick = () => selectFrame(i)
+ button.onkeydown = e => {
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return
+  e.preventDefault()
+  const available = buttons.filter(b => !b.disabled)
+  const next = (available.indexOf(button)+(e.key==='ArrowLeft'?-1:1)+available.length)%available.length
+  available[next].focus()
+  available[next].click()
+ }
+ get('frames').append(button)
+ return button
+})
+function updateDivider(){
+ divider.parentElement.style.setProperty('--split',divider.value+'%')
+ divider.setAttribute('aria-valuetext',divider.value+(previous ? '% previous build' : '% reference'))
+}
+divider.oninput = updateDivider
+function setView(side){
+ compare.classList.toggle('side',side)
+ compare.querySelector('small').hidden = side
+ get('side').setAttribute('aria-pressed',side)
+ get('wipe').setAttribute('aria-pressed',!side)
+}
+const wide = matchMedia('(min-width: 921px)')
+let manualView = false
+wide.onchange = () => { if(!manualView) setView(wide.matches) }
+for(const mode of ['wipe','side']){
+ get(mode).onclick = () => {
+  manualView = true
+  setView(mode==='side')
+ }
+}
+selectFrame(selected)
+setView(wide.matches)
+const roster = [['Seven',7],['Check',3],['Dash',11],['Mirror',24],['Fuse','00'],['Rewind',88]]
+for(const [name,number] of roster){
+ const button=document.createElement('button')
+ const badge=document.createElement('span')
+ badge.textContent='#'+number
+ button.append(badge,name)
+ button.setAttribute('aria-pressed',name==='Seven')
+ button.onclick=()=>{
+  for(const b of get('cast').children)b.setAttribute('aria-pressed',b===button)
+  get('sheetlink').href=get('fullsize').href=get('model').src='proof/sheets/'+name.toLowerCase()+'.jpg'
+  get('model').alt=name+' · turnarounds, pose and details'
+  get('modelTitle').textContent=name+' · #'+number
+ }
+ get('cast').append(button)
+}
+const chapters = /*chapters*/[{"time":0,"title":"Pick a rival"},{"time":6.017,"title":"Crossover dunk"},{"time":8.417,"title":"Type the answer"},{"time":13.567,"title":"First-person defense"},{"time":23.15,"title":"Left wing to right wing"},{"time":30.55,"title":"Game-winning three"},{"time":39.117,"title":"Creator lineup"},{"time":40.717,"title":"Dash · quick first step"},{"time":45.55,"title":"Mirror · stepback three"},{"time":51.85,"title":"Fuse · straight to the rim"},{"time":56.75,"title":"Rewind · hesitation three"},{"time":65.033,"title":"First to 11 · numeric trivia"},{"time":71.033,"title":"The third straight three"},{"time":77.133,"title":"Script Machine"},{"time":79.617,"title":"Game winner · instant replay"},{"time":83.467,"title":"Final score"}]/*end chapters*/
+const player=get('showcase')
+for(const {time,title} of chapters){
+ const button=document.createElement('button')
+ const stamp=document.createElement('span')
+ stamp.textContent=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
+ button.append(stamp,title)
+ button.onclick=()=>{player.currentTime=time;player.play().catch(()=>player.focus())}
+ get('chapters').append(button)
+}
+function chapter(){
+ const index=chapters.findLastIndex(c=>c.time<=player.currentTime+.01)
+ Array.from(get('chapters').children).forEach((b,i)=>b.setAttribute('aria-current',i===index))
+}
+player.ontimeupdate=chapter
+chapter()
+const videos = document.querySelectorAll('video')
+for(const video of videos) video.onplay = () => videos.forEach(other => { if(other!==video) other.pause() })
+</script>
+</body>
+</html>
