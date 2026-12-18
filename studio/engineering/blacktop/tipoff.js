@@ -8,10 +8,6 @@ const $=s=>document.getElementById(s)
 const show=(s,b)=>$(s).hidden=!b
 const text=(s,str)=>{if($(s).textContent!==String(str))$(s).textContent=str}
 const pad=n=>String(n).padStart(2,'0')
-// King's Court: ladder = mode selected on the title; run = live ladder {round,next} or null.
-const KINGS="King's Court"
-let ladder=false,run=null
-const goalText=()=>run?KINGS+'  '+(run.round+1)+'/'+roster.length:'First to '+target
 $('feedback').href=FEEDBACK_URL
 const sound=mixDesk()
 function graphicsError(){
@@ -31,6 +27,10 @@ if(tv)boot()
 else graphicsError()
 
 function boot(){
+// King's Court: ladder = mode selected on the title; run = live ladder {round,next} or null.
+const KINGS="King's Court"
+let ladder=false,run=null
+const goalText=()=>run?KINGS+'  '+(run.round+1)+'/'+roster.length:'First to '+target
 canvas.addEventListener('webglcontextlost',()=>{
  cancelAnimationFrame(frameId)
  flush()
@@ -119,10 +119,14 @@ function showBest(){
   text('personal','Best style '+(Number.isSafeInteger(best)&&best>0?best:0))
  }catch{text('personal','Solo vs CPU')}
 }
+function overlay(open){
+ show('overlay',open)
+ for(const el of document.querySelectorAll('nav,#home,#trivia,#touch,#payoff'))el.inert=open
+}
 function panel(){
  paused=true;flush()
  const home=game.mode==='title',end=game.mode==='over'
- show('overlay',true)
+ overlay(true)
  text('eyebrow',home?'Do You Know Ball':end?'Final score   /   '+game.score.join('  –  '):practice?'Free court':goalText())
  const won=game.score[0]>game.score[1],last=!!run&&run.round===roster.length-1
  if(end&&run)run.next=won?(last?0:run.round+1):0
@@ -141,12 +145,15 @@ function panel(){
   '<p><b>'+my.filter(p=>p.points).length+' / '+my.length+'</b> field goals &nbsp; · &nbsp; <b>'+stops+'</b> '+(stops===1?'stop':'stops')+'</p>'+
   '<p><b>'+rights+'</b> '+(rights===1?'right answer':'right answers')+' &nbsp; · &nbsp; <b>'+game.style+'</b> style points</p>'+(best!==null?'<p>Best style '+(run?'in '+KINGS:'to '+target)+'&nbsp; <b>'+best+'</b></p>':'')+(game.quip?'<p><i>“'+game.quip+'”</i> &nbsp;— '+game.rival.name+'</p>':''):
   hints()+'<p><b>'+game.rival.name.toUpperCase()+'</b> &nbsp;<span id="rivalStyle">'+game.rival.tendency+'</span> <span id="rivalWeak">'+game.rival.weakness+'</span></p>'+(practice?'<p>Free court gives you the ball back after each shot. No shot clock.</p>':''))
- $('resume').focus({preventScroll:true})
+ $('panel').scrollTop=0
+ const longPanel=$('panel').scrollHeight>$('panel').clientHeight
+ $(longPanel&&!end?'panel':'resume').focus({preventScroll:!end})
 }
 function unpause(){
- if(playing){playing=false;show('replay',false);show('overlay',true);return}
+ if(playing){playing=false;show('replay',false);overlay(true);$('watch').focus();return}
  if(game.mode==='over'){start();return}
- paused=false;show('overlay',false)
+ paused=false;overlay(false)
+ if(game.mode==='title')$('help').focus({preventScroll:true})
  if(game.mode==='quiz'){show('trivia',true);$('answer').focus({preventScroll:true})}
 }
 function ladderLine(end,won){
@@ -155,10 +162,20 @@ function ladderLine(end,won){
   roster.map((r,i)=>(i<done?'✓ ':i===run.round?'▸ ':'')+r.name).join(' &nbsp;·&nbsp; ')+
   (end?'':'<br>First to 5 each. Lose once and the ladder restarts.')+'</p>'
 }
+// Keep one Back step for an active match. A second Back always belongs to the browser.
+let matchEntry=false
+window.addEventListener('popstate',()=>{
+ matchEntry=false
+ if(playing)unpause()
+ if(!paused&&game.mode!=='title')panel()
+})
 function start(free=false){
+ if(game.mode==='title'&&/^https?:$/.test(location.protocol)){
+  try{history.pushState({solo:true},'');matchEntry=true}catch{ /* restricted webview */ }
+ }
  sound.start();practice=free;paused=false;highlight=[];tape=[];playing=false;flush()
  clearTimeout(callTimer);delete document.body.dataset.result;delete document.body.dataset.call
- show('overlay',false);show('home',false);show('replay',false)
+ overlay(false);show('home',false);show('replay',false)
  // run.next was set by the result panel; from the title screen run is null and the ladder starts at rival 1.
  const next=run?.next??0
  run=null
@@ -200,7 +217,7 @@ if(COURT_REVIEW&&review){
 $('play').onclick=()=>start()
 $('pause').onclick=$('help').onclick=panel
 $('resume').onclick=$('close').onclick=unpause
-$('watch').onclick=()=>{playing=true;reviewTime=0;show('overlay',false);show('replay',true)}
+$('watch').onclick=()=>{playing=true;reviewTime=0;overlay(false);show('replay',true);$('close').focus()}
 $('exit').onclick=()=>{
  run=null
  game=null;game=new Match(Math.random,event);game.rivalId=roster[pick].id;paused=false;practice=false;flush()
@@ -209,7 +226,9 @@ $('exit').onclick=()=>{
  $('answer').blur()
  if(!review)showBest()
  if(COURT_REVIEW&&ladder)setMode() // back on the title, the ladder shows its first rival again
- view=frame(game);show('trivia',false);show('overlay',false);show('replay',false)
+ view=frame(game);show('trivia',false);overlay(false);show('replay',false)
+ show('home',true);$('play').focus({preventScroll:true})
+ if(matchEntry){matchEntry=false;history.back()}
 }
 $('sound').onclick=()=>{
  const on=sound.toggle()
@@ -247,10 +266,15 @@ onkeydown=e=>{
  if(code==='Space')shot=true
 }
 onkeyup=e=>keys.delete(e.code)
-onblur=()=>{
+function suspend(){
  flush()
+ if(playing)unpause()
  if(!paused&&game.mode!=='title')panel()
+ sound.mood('paused')
 }
+addEventListener('blur',suspend)
+addEventListener('pagehide',suspend)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 function stickMove(e){
  if(stick!==e.pointerId)return
  const b=$('stick').getBoundingClientRect(),r=b.width*.41
