@@ -1,0 +1,11 @@
+{
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "frames": 408,
+  "poseChanges": 273,
+  "elapsedMs": 6807,
+  "medianMs": 16.7,
+  "p95Ms": 16.7,
+  "over33ms": 0,
+  "cameraSpanM": 14.87,
+  "playerSpanM": 7.05
+}

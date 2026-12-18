@@ -1,0 +1,46 @@
+{
+  "40": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "frames": 408,
+    "poseChanges": 273,
+    "elapsedMs": 6807,
+    "medianMs": 16.7,
+    "p95Ms": 16.7,
+    "over33ms": 0,
+    "cameraSpanM": 14.87,
+    "playerSpanM": 7.05
+  },
+  "45": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "frames": 408,
+    "poseChanges": 307,
+    "elapsedMs": 6802,
+    "medianMs": 16.7,
+    "p95Ms": 16.7,
+    "over33ms": 0,
+    "cameraSpanM": 14.87,
+    "playerSpanM": 7.05
+  },
+  "48": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "frames": 408,
+    "poseChanges": 328,
+    "elapsedMs": 6803,
+    "medianMs": 16.7,
+    "p95Ms": 16.7,
+    "over33ms": 0,
+    "cameraSpanM": 14.87,
+    "playerSpanM": 7.05
+  },
+  "60": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "frames": 408,
+    "poseChanges": 409,
+    "elapsedMs": 6808,
+    "medianMs": 16.7,
+    "p95Ms": 16.7,
+    "over33ms": 0,
+    "cameraSpanM": 14.87,
+    "playerSpanM": 7.05
+  }
+}

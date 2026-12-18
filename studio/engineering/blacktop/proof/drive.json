@@ -1,0 +1,338 @@
+[
+  {
+    "frame": 1,
+    "mode": "live",
+    "seven": {
+      "heightPct": 46.8,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 35.8,
+      "inside": true
+    },
+    "ballHeightM": 0.774,
+    "nearestWristM": 0.192
+  },
+  {
+    "frame": 2,
+    "mode": "live",
+    "seven": {
+      "heightPct": 46.2,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 37,
+      "inside": true
+    },
+    "ballHeightM": 0.488,
+    "nearestWristM": 0.193
+  },
+  {
+    "frame": 3,
+    "mode": "live",
+    "seven": {
+      "heightPct": 47.5,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 33.1,
+      "inside": true
+    },
+    "ballHeightM": 0.599,
+    "nearestWristM": 0.193
+  },
+  {
+    "frame": 4,
+    "mode": "live",
+    "seven": {
+      "heightPct": 48.5,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 32.8,
+      "inside": true
+    },
+    "ballHeightM": 0.789,
+    "nearestWristM": 0.192
+  },
+  {
+    "frame": 5,
+    "mode": "live",
+    "seven": {
+      "heightPct": 43.7,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 33,
+      "inside": true
+    },
+    "ballHeightM": 0.765,
+    "nearestWristM": 0.192
+  },
+  {
+    "frame": 6,
+    "mode": "live",
+    "seven": {
+      "heightPct": 40.1,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 33.8,
+      "inside": true
+    },
+    "ballHeightM": 0.602,
+    "nearestWristM": 0.242
+  },
+  {
+    "frame": 7,
+    "mode": "live",
+    "seven": {
+      "heightPct": 40.3,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 34.1,
+      "inside": true
+    },
+    "ballHeightM": 0.407,
+    "nearestWristM": 0.509
+  },
+  {
+    "frame": 8,
+    "mode": "live",
+    "seven": {
+      "heightPct": 38.7,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 32.2,
+      "inside": true
+    },
+    "ballHeightM": 0.269,
+    "nearestWristM": 0.67
+  },
+  {
+    "frame": 9,
+    "mode": "live",
+    "seven": {
+      "heightPct": 42.3,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 30.1,
+      "inside": true
+    },
+    "ballHeightM": 0.656,
+    "nearestWristM": 0.257
+  },
+  {
+    "frame": 10,
+    "mode": "live",
+    "seven": {
+      "heightPct": 45.3,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 29.7,
+      "inside": true
+    },
+    "ballHeightM": 0.862,
+    "nearestWristM": 0.192
+  },
+  {
+    "frame": 11,
+    "mode": "live",
+    "seven": {
+      "heightPct": 39.4,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 32,
+      "inside": true
+    },
+    "ballHeightM": 0.829,
+    "nearestWristM": 0.192
+  },
+  {
+    "frame": 12,
+    "mode": "live",
+    "seven": {
+      "heightPct": 43,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 34.7,
+      "inside": true
+    },
+    "ballHeightM": 0.608,
+    "nearestWristM": 0.258
+  },
+  {
+    "frame": 13,
+    "mode": "live",
+    "seven": {
+      "heightPct": 37.3,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 35.5,
+      "inside": true
+    },
+    "ballHeightM": 0.374,
+    "nearestWristM": 0.45
+  },
+  {
+    "frame": 14,
+    "mode": "live",
+    "seven": {
+      "heightPct": 42.9,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 38.6,
+      "inside": true
+    },
+    "ballHeightM": 0.713,
+    "nearestWristM": 0.271
+  },
+  {
+    "frame": 15,
+    "mode": "live",
+    "seven": {
+      "heightPct": 38.2,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 37.6,
+      "inside": true
+    },
+    "ballHeightM": 0.857,
+    "nearestWristM": 0.192
+  },
+  {
+    "frame": 16,
+    "mode": "live",
+    "seven": {
+      "heightPct": 42.4,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 35.3,
+      "inside": true
+    },
+    "ballHeightM": 0.338,
+    "nearestWristM": 0.473
+  },
+  {
+    "frame": 17,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 44.9,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 36.6,
+      "inside": true
+    },
+    "ballHeightM": 1.054,
+    "nearestWristM": 0.188
+  },
+  {
+    "frame": 18,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 45.2,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 47.9,
+      "inside": true
+    },
+    "ballHeightM": 1.742,
+    "nearestWristM": 0.183
+  },
+  {
+    "frame": 19,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 43.4,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 52.4,
+      "inside": true
+    },
+    "ballHeightM": 2.712,
+    "nearestWristM": 0.183
+  },
+  {
+    "frame": 20,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 49.6,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 53.3,
+      "inside": true
+    },
+    "ballHeightM": 3.168,
+    "nearestWristM": 0.183
+  },
+  {
+    "frame": 21,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 48,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 54.3,
+      "inside": true
+    },
+    "ballHeightM": 3.214,
+    "nearestWristM": 0.148
+  },
+  {
+    "frame": 22,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 47.4,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 45.5,
+      "inside": true
+    },
+    "ballHeightM": 2.919,
+    "nearestWristM": 0.144
+  },
+  {
+    "frame": 23,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 48.4,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 35.7,
+      "inside": true
+    },
+    "ballHeightM": 2.245,
+    "nearestWristM": 0.282
+  },
+  {
+    "frame": 24,
+    "mode": "finish",
+    "seven": {
+      "heightPct": 41.1,
+      "inside": true
+    },
+    "rival": {
+      "heightPct": 31.1,
+      "inside": true
+    },
+    "ballHeightM": 0.631,
+    "nearestWristM": 0.351
+  }
+]
