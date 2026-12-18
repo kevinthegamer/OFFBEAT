@@ -1,0 +1,20 @@
+name: Wrong answer / question idea
+description: It marked a right answer wrong, a question was confusing, or you have a question to add
+labels: [trivia]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: Copy it as best you remember, or write your new question idea.
+    validations:
+      required: true
+  - type: input
+    id: answer
+    attributes:
+      label: Your answer (and other answers that should count)
+  - type: input
+    id: source
+    attributes:
+      label: Where can we check it? (optional)
+      placeholder: A link that backs up the answer

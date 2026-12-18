@@ -20,7 +20,7 @@ function volume(){
 volume();$('#audio').onclick=()=>{sound=!sound;volume();beep()};
 function home(){
  clearInterval(timer);clearTimeout(delay);stage='home';side=0;scene?.possession(0);
- game.className='home';hud.innerHTML='<div class="hero"><h1>DO YOU KNOW <em>BALL?</em></h1><p>Your screen time finally means something.</p></div>';
+ game.className='home';hud.innerHTML='<div class="hero"><h1>DO YOU KNOW <em>BALL</em></h1><p>Your screen time finally means something.</p></div>';
  panel.innerHTML='<div class="actions">'+btn(icon(false)+'Daily solo','solo')+btn(icon(true)+'Local 1v1','duel',true)+'</div><div class="small">7 shots <b>✦</b> 20 seconds each <b>✦</b> Internet trivia</div>';
  $('#solo').onclick=()=>start(false);$('#duel').onclick=()=>start(true);
 }
@@ -107,7 +107,7 @@ function end(){
  panel.innerHTML='<div class="eyebrow">Final · '+scores.join(' – ')+'</div><h2>'+winner+'</h2><div class="actions">'+btn('Share score','share')+btn('Home','back',true)+'</div><p class="note" id="status"></p>';
  $('#back').onclick=home;$('#share').onclick=async()=>{
    const local=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-   const text='OFFBEAT · Do You Know Ball? '+(mode?'Local 1v1':boardDate)+' · '+scores.join('–')+' 🏀 '+(mode?winner:'Can you beat my '+scores[0]/2+'/7?')+(local?'':' '+location.href.split(/[?#]/)[0]);
+   const text='Do You Know Ball · '+(mode?'Local 1v1':boardDate)+' · '+scores.join('–')+' 🏀 '+(mode?winner:'Can you beat my '+scores[0]/2+'/7?')+(local?'':' '+location.href.split(/[?#]/)[0]);
    try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('#status').textContent='Score copied!'}}catch(e){if(e.name!=='AbortError')$('#status').textContent=text}
  };
 }

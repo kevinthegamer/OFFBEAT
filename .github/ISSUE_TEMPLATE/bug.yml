@@ -1,0 +1,25 @@
+name: Something broke
+description: A glitch, a crash, or a control that didn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "iPhone 15, Safari / Windows laptop, Chrome / opened from X"
+  - type: input
+    id: rival
+    attributes:
+      label: Which rival were you playing?
+  - type: textarea
+    id: clip
+    attributes:
+      label: Screenshot or short clip (optional)
+      description: Drag a file in here.

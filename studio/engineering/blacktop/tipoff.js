@@ -2,19 +2,58 @@ import {Match,clamp} from './run.js'
 import {frame,broadcast} from './broadcast.js'
 import {mixDesk} from './mix.js'
 import {roster} from './roster.js'
+// Update this link when the community repository moves.
+const FEEDBACK_URL='https://github.com/kevinthegamer/OFFBEAT/issues/new'
 const $=s=>document.getElementById(s)
 const show=(s,b)=>$(s).hidden=!b
 const text=(s,str)=>{if($(s).textContent!==String(str))$(s).textContent=str}
 const pad=n=>String(n).padStart(2,'0')
+$('feedback').href=FEEDBACK_URL
+const sound=mixDesk()
+function graphicsError(){
+ show('loading',true)
+ $('loading').innerHTML='<span>This game needs WebGL 2. Open it in your browser with graphics acceleration on.</span><button class="go">Try again</button>'
+ const retry=$('loading').querySelector('button')
+ retry.onclick=()=>location.reload()
+ retry.focus()
+}
+const canvas=$('court')
+let tv
+try{
+ // Request the same context as the renderer before Three installs its error logger.
+ if(canvas.getContext('webgl2',{antialias:false,powerPreference:'high-performance'}))tv=broadcast(canvas)
+}catch(error){console.warn('Unable to start the court',error)}
+if(tv)boot()
+else graphicsError()
+
+function boot(){
 // King's Court: ladder = mode selected on the title; run = live ladder {round,next} or null.
 const KINGS="King's Court"
 let ladder=false,run=null
 const goalText=()=>run?KINGS+'  '+(run.round+1)+'/'+roster.length:'First to '+target
-const sound=mixDesk()
-let tv
-try{tv=broadcast($('court'))}catch(e){text('loading','WebGL 2 unavailable. Try Chrome with graphics acceleration.');throw e}
+canvas.addEventListener('webglcontextlost',()=>{
+ cancelAnimationFrame(frameId)
+ flush()
+ sound.mood('paused')
+ graphicsError()
+})
 let tape=[],highlight=[],playing=false,reviewTime=0,paused=false,practice=false
-let target=11,game,view,keys=new Set(),stick=null,tx=0,tz=0,hold=false,shot=false,cross=false,touch=matchMedia('(pointer:coarse)').matches
+// Only the offline QA harness can enable experimental modes.
+const review=COURT_REVIEW&&location.hash==='#test'
+let target=review?11:5,game,view,keys=new Set(),stick=null,tx=0,tz=0,hold=false,shot=false,cross=false,touch=matchMedia('(pointer:coarse)').matches
+// Some phone keyboards pan or shrink the visual viewport while the layout stays full height.
+const viewport=window.visualViewport
+function fitQuiz(){
+ const height=viewport?.height??innerHeight
+ const compact=height<290||height<innerHeight-70
+ document.body.classList.toggle('keyboard',compact)
+ $('trivia').style.setProperty('--visible-height',height+'px')
+ $('trivia').style.setProperty('--visible-top',(viewport?.offsetTop??0)+'px')
+}
+viewport?.addEventListener('resize',fitQuiz)
+viewport?.addEventListener('scroll',fitQuiz)
+window.addEventListener('resize',fitQuiz)
+fitQuiz()
 function flush(){
  keys.clear();stick=null;tx=tz=0;hold=shot=cross=false
  $('stick').firstElementChild.style.transform=''
@@ -40,7 +79,7 @@ function event(name){
     type==='steal'?'Get it right to take possession.':game.side?(!level||(level===1&&game.attempt.holding)?'You are on him. Any correct answer stops this shot.':'Beat '+game.rival.name+' to the answer to force a miss.'):
     level===2?look+'. Beat '+game.rival.name+' to the answer to score.':'Any correct answer scores.')
   $('answer').inputMode=q.tolerance?'numeric':'text'
-  $('answer').value='';show('trivia',true)
+  $('answer').value='';show('trivia',true);$('trivia').scrollTop=0
   $('answer').focus({preventScroll:true})
   if(touch)requestAnimationFrame(()=>{
    if(game.mode==='quiz'&&!paused&&[document.body,$('shoot'),$('cross')].includes(document.activeElement))
@@ -62,21 +101,33 @@ function event(name){
   const over=Math.max(...game.score)>=game.target
   const next=over?'':'Next  /  '+(game.side?'Your ball':'Guard '+game.rival.name)
   text('correct',r?'Answer   /   '+game.attempt.q.answer+(next?'   ·   '+next:''):next)
-  $('printer').querySelector('small').textContent=game.voice?'OFFBEAT / '+game.voice.speaker.toUpperCase():game.rival.name.toUpperCase()+' #'+game.rival.number+' / ON MIC'
+  $('printer').querySelector('small').textContent=game.voice?game.voice.speaker.toUpperCase():game.rival.name.toUpperCase()+' #'+game.rival.number+' / ON MIC'
   $('printer').querySelector('p').textContent=game.note||game.quip
  }
  if(name==='end')panel()
 }
 game=new Match(Math.random,event)
-const hints=()=>'<p><b>ON OFFENSE</b> &nbsp;Move with WASD or arrows. Hold Shift to sprint. Cross with X, then press Space to shoot. Sprint into an open lane for a dunk.</p>'+
+const hints=()=>'<p><b>FIRST TO '+(run?5:target)+'</b> &nbsp;Answer trivia to score or stop the computer. Each basket is worth 2 or 3 points. Correct answers build your style score. Beat your best on this device.</p>'+
+ '<p><b>ON OFFENSE</b> &nbsp;Move with WASD or arrows. Hold Shift to sprint. Cross with X, then press Space to shoot. Sprint into an open lane for a dunk.</p>'+
  '<p><b>ON DEFENSE</b> &nbsp;You guard '+game.rival.name+' in first person. Move in, hold Space to contest or tap X when the ball is low to steal.</p>'+
- '<p><b>ON YOUR PHONE</b> &nbsp;Drag the stick to move. Push to the edge to sprint. Use the two buttons for each side.</p>'+
+ '<p><b>ON YOUR PHONE</b> &nbsp;Drag the stick to move. Push to the edge to sprint. Tap Shoot to get a question. On defense, hold Contest or tap Steal.</p>'+
  '<p><b>ON THE CLOCK</b> &nbsp;14 seconds to shoot. Type within 30 seconds. Open looks give easier questions. On guarded or deep shots, beat '+game.rival.name+'’s answer. Deep cuts earn extra style.</p>'
+const styleKey=()=>'offbeat.blacktop.style.'+(run?'kings':target)
+function showBest(){
+ try{
+  const best=Number(localStorage.getItem(styleKey()))
+  text('personal','Best style '+(Number.isSafeInteger(best)&&best>0?best:0))
+ }catch{text('personal','Solo vs CPU')}
+}
+function overlay(open){
+ show('overlay',open)
+ for(const el of document.querySelectorAll('nav,#home,#trivia,#touch,#payoff'))el.inert=open
+}
 function panel(){
  paused=true;flush()
  const home=game.mode==='title',end=game.mode==='over'
- show('overlay',true)
- text('eyebrow',home?'Offbeat TV   /   Blacktop':end?'Final score   /   '+game.score.join('  –  '):practice?'Free court':goalText())
+ overlay(true)
+ text('eyebrow',home?'Do You Know Ball':end?'Final score   /   '+game.score.join('  –  '):practice?'Free court':goalText())
  const won=game.score[0]>game.score[1],last=!!run&&run.round===roster.length-1
  if(end&&run)run.next=won?(last?0:run.round+1):0
  text('heading',home?'How to play':end?(run?(won?(last?'Crowned':'You beat '+game.rival.name):game.rival.name+' holds court'):won?'You win':game.rival.name+' wins'):'Time out')
@@ -84,7 +135,7 @@ function panel(){
  show('watch',!home&&highlight.length);show('exit',!home)
  let best=game.style
  if(end)try{
-  const key='offbeat.blacktop.style.'+(run?'kings':target)
+  const key=styleKey()
   best=Math.max(Number(localStorage.getItem(key))||0,game.style)
   localStorage.setItem(key,String(best))
  }catch{best=null}
@@ -92,14 +143,17 @@ function panel(){
  const stops=guards.filter(p=>!p.points).length,rights=game.log.filter(p=>p.correct).length
  $('copy').innerHTML=(run?ladderLine(end,won):'')+(end?
   '<p><b>'+my.filter(p=>p.points).length+' / '+my.length+'</b> field goals &nbsp; · &nbsp; <b>'+stops+'</b> '+(stops===1?'stop':'stops')+'</p>'+
-  '<p><b>'+rights+'</b> '+(rights===1?'right answer':'right answers')+' &nbsp; · &nbsp; <b>'+game.style+'</b> style points</p>'+(best!==null?'<p>Best style '+(run?'in '+KINGS:'to '+target)+'&nbsp; <b>'+best+'</b></p>':'')+(game.quip?'<p><i>“'+game.quip+'”</i> &nbsp;— '+game.rival.name+'</p>':''):
+  '<p><b>'+rights+'</b> '+(rights===1?'right answer':'right answers')+' &nbsp; · &nbsp; <b>'+game.style+'</b> style points</p>'+(best!==null?'<p>Personal best &nbsp; <b>'+best+'</b> style points</p>':'')+(game.quip?'<p><i>“'+game.quip+'”</i> &nbsp;— '+game.rival.name+'</p>':''):
   hints()+'<p><b>'+game.rival.name.toUpperCase()+'</b> &nbsp;<span id="rivalStyle">'+game.rival.tendency+'</span> <span id="rivalWeak">'+game.rival.weakness+'</span></p>'+(practice?'<p>Free court gives you the ball back after each shot. No shot clock.</p>':''))
- $('resume').focus({preventScroll:true})
+ $('panel').scrollTop=0
+ const longPanel=$('panel').scrollHeight>$('panel').clientHeight
+ $(longPanel&&!end?'panel':'resume').focus({preventScroll:!end})
 }
 function unpause(){
- if(playing){playing=false;show('replay',false);show('overlay',true);return}
+ if(playing){playing=false;show('replay',false);overlay(true);$('watch').focus();return}
  if(game.mode==='over'){start();return}
- paused=false;show('overlay',false)
+ paused=false;overlay(false)
+ if(game.mode==='title')$('help').focus({preventScroll:true})
  if(game.mode==='quiz'){show('trivia',true);$('answer').focus({preventScroll:true})}
 }
 function ladderLine(end,won){
@@ -108,10 +162,20 @@ function ladderLine(end,won){
   roster.map((r,i)=>(i<done?'✓ ':i===run.round?'▸ ':'')+r.name).join(' &nbsp;·&nbsp; ')+
   (end?'':'<br>First to 5 each. Lose once and the ladder restarts.')+'</p>'
 }
+// Keep one Back step for an active match. A second Back always belongs to the browser.
+let matchEntry=false
+window.addEventListener('popstate',()=>{
+ matchEntry=false
+ if(playing)unpause()
+ if(!paused&&game.mode!=='title')panel()
+})
 function start(free=false){
+ if(game.mode==='title'&&/^https?:$/.test(location.protocol)){
+  try{history.pushState({solo:true},'');matchEntry=true}catch{ /* restricted webview */ }
+ }
  sound.start();practice=free;paused=false;highlight=[];tape=[];playing=false;flush()
  clearTimeout(callTimer);delete document.body.dataset.result;delete document.body.dataset.call
- show('overlay',false);show('home',false);show('replay',false)
+ overlay(false);show('home',false);show('replay',false)
  // run.next was set by the result panel; from the title screen run is null and the ladder starts at rival 1.
  const next=run?.next??0
  run=null
@@ -139,25 +203,32 @@ function toggleLadder(){
  ladder=!ladder
  setMode()
 }
-$('kingMode').onclick=toggleLadder
-$('target').onclick=()=>{
- if(ladder){toggleLadder();return}
- target=target===11?5:target===5?21:11
- setMode()
-}
+if(COURT_REVIEW&&review){
+ show('solo',false)
+ document.querySelector('.setup').hidden=false
+ $('kingMode').onclick=toggleLadder
+ $('target').onclick=()=>{
+  if(ladder){toggleLadder();return}
+  target=target===11?5:target===5?21:11
+  setMode()
+ }
+ $('practice').onclick=()=>start(true)
+}else showBest()
 $('play').onclick=()=>start()
-$('practice').onclick=()=>start(true)
 $('pause').onclick=$('help').onclick=panel
 $('resume').onclick=$('close').onclick=unpause
-$('watch').onclick=()=>{playing=true;reviewTime=0;show('overlay',false);show('replay',true)}
+$('watch').onclick=()=>{playing=true;reviewTime=0;overlay(false);show('replay',true);$('close').focus()}
 $('exit').onclick=()=>{
  run=null
  game=null;game=new Match(Math.random,event);game.rivalId=roster[pick].id;paused=false;practice=false;flush()
  playing=false;highlight=[];tape=[];clearTimeout(callTimer)
  delete document.body.dataset.result;delete document.body.dataset.call
  $('answer').blur()
- if(ladder)setMode() // back on the title, the ladder shows its first rival again
- view=frame(game);show('trivia',false);show('overlay',false);show('replay',false)
+ if(!review)showBest()
+ if(COURT_REVIEW&&ladder)setMode() // back on the title, the ladder shows its first rival again
+ view=frame(game);show('trivia',false);overlay(false);show('replay',false)
+ show('home',true);$('play').focus({preventScroll:true})
+ if(matchEntry){matchEntry=false;history.back()}
 }
 $('sound').onclick=()=>{
  const on=sound.toggle()
@@ -180,7 +251,7 @@ onkeydown=e=>{
  if(code==='KeyM'&&!e.repeat)$('sound').click()
  if(paused)return
  if(game.mode==='title'){
-  if(code==='Enter'&&!e.repeat&&e.target.tagName!=='BUTTON')start()
+  if(code==='Enter'&&!e.repeat&&!e.target.closest('button,a'))start()
   if((code==='ArrowLeft'||code==='ArrowRight')&&!e.repeat&&!ladder){
    e.preventDefault();pickRival(code==='ArrowLeft'?-1:1)
    if(e.target.tagName==='BUTTON')$('play').focus({preventScroll:true})
@@ -195,10 +266,15 @@ onkeydown=e=>{
  if(code==='Space')shot=true
 }
 onkeyup=e=>keys.delete(e.code)
-onblur=()=>{
+function suspend(){
  flush()
+ if(playing)unpause()
  if(!paused&&game.mode!=='title')panel()
+ sound.mood('paused')
 }
+addEventListener('blur',suspend)
+addEventListener('pagehide',suspend)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 function stickMove(e){
  if(stick!==e.pointerId)return
  const b=$('stick').getBoundingClientRect(),r=b.width*.41
@@ -244,7 +320,7 @@ function hud(){
  const edge=playing||paused?'':game.edge
  if(document.body.dataset.edge!==edge)document.body.dataset.edge=edge
  sound.mood(paused?'paused':playing?'dead':mode)
- show('hud',!home&&!playing);show('brand',!playing)
+ show('hud',!home&&!playing);show('brand',home&&!playing);show('feedback',home&&!playing)
  show('home',home&&!playing);show('pause',!home&&!playing)
  show('sound',!playing)
  show('clock',live);show('keys',live&&!touch);show('bugs',live)
@@ -280,8 +356,8 @@ function paintRival(){
  text('rivalName',r.name);text('rivalTag',r.tag)
  text('jersey',r.number)
  slots.forEach((slot,i)=>slot.classList.toggle('selected',ladder||i===pick))
- text('rivalLabel',ladder?'King’s Court · all 5, first to 5':'Tonight’s rival')
- text('play',ladder?'Play ladder ':'Play 1v1 ');$('play').append(Object.assign(document.createElement('b'),{textContent:'»'}))
+ text('rivalLabel',ladder?'King’s Court · all 5, first to 5':'Computer rival')
+ text('play',ladder?'Play ladder ':COURT_REVIEW&&review?'Play 1v1 ':'Play solo ');$('play').append(Object.assign(document.createElement('b'),{textContent:'»'}))
  document.body.style.setProperty('--rival',r.color)
  text('cpuName',r.name.toUpperCase())
 }
@@ -320,7 +396,9 @@ function animate(now){
   tv.draw(view,dt)
  }
  hud()
- requestAnimationFrame(animate)
+ frameId=requestAnimationFrame(animate)
 }
-if(location.hash==='#test')window.courtQA={get run(){return run},get game(){return game},tv,get view(){return view},get tape(){return tape}}
-show('loading',false);requestAnimationFrame(animate)
+if(COURT_REVIEW&&review)window.courtQA={get run(){return run},get game(){return game},tv,get view(){return view},get tape(){return tape}}
+show('loading',false)
+let frameId=requestAnimationFrame(animate)
+}

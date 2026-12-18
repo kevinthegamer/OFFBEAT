@@ -5,7 +5,7 @@ export function mixDesk(){
  function start(){
   if(!window.AudioContext)return
   if(!ctx){
-   ctx=new AudioContext()
+   try{ctx=new AudioContext()}catch{return}
    master=ctx.createGain();master.connect(ctx.destination)
    master.gain.value=on?.42:0
    noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
@@ -22,7 +22,7 @@ export function mixDesk(){
    src.connect(low);low.connect(body);body.connect(crowd);crowd.connect(master)
    src.start();lfo.start()
   }
-  ctx.resume()
+  ctx.resume().catch(()=>{})
  }
  function ring(hz,end,duration,vol,grain=0,delay=0){
   const o=grain?ctx.createBufferSource():ctx.createOscillator(),g=ctx.createGain()

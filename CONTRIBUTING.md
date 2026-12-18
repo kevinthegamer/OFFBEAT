@@ -1,4 +1,4 @@
-# Contributing to OFFBEAT
+# Contributing to Do You Know Ball
 
 Start by playing a possession. If you find a problem, check the issue list and include a way to reproduce it. For a new feature, describe what the player will notice and how you would test it.
 

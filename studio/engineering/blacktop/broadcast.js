@@ -21,7 +21,7 @@ function leather(){
  for(let i=-1;i<2;i++)for(const s of [-1,1]){
   g.beginPath();g.ellipse(i*384+96,192+s*200,137,158,0,0,PI*2);g.stroke()
  }
- g.font='italic 900 26px Arial';g.textAlign='center';g.fillText('OFFBEAT',192,167)
+ g.font='italic 900 26px Arial';g.textAlign='center';g.fillText('DO YOU KNOW BALL',192,167,152)
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
  return new T.Mesh(new T.SphereGeometry(.137,30,20),new T.MeshStandardMaterial({map,roughness:.84}))
 }
