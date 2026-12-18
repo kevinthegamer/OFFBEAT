@@ -278,8 +278,9 @@ body:not([data-page="title"]) #scoring>div{
  #rivalTag{font-size:11px}
 }
 @media(max-width:380px){
- #scoring{font-size:1.25rem}
- #clock{font-size:1.55rem}
+ #scoring>div span{padding-inline:.46em .68em}
+ #clock{left:52%}
+ #role{font-size:12px;padding-inline:.48em}
 }
 #trivia{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 body.keyboard #trivia{
