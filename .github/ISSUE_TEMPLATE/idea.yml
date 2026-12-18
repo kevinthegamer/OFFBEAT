@@ -1,0 +1,10 @@
+name: Idea or general feedback
+description: Something you'd love to see, or how the game felt
+labels: [feedback]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tell us
+    validations:
+      required: true
