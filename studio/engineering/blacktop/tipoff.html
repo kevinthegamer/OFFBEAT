@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>Do You Know Ball — an Offbeat game</title>
 <style>/*STYLES*/</style>
 </head>
@@ -60,17 +60,17 @@
   <div id="stick"><span></span></div>
   <button id="cross">Cross</button><button id="shoot">Shoot</button>
  </section>
- <form id="trivia" hidden>
+ <form id="trivia" aria-labelledby="question" hidden>
   <div class="stripe"><span id="action"></span><span id="timer"></span></div>
   <div id="bar"></div><div class="inside">
    <small id="category"></small>
    <h2 id="question"></h2>
    <p id="hint"></p>
-   <div class="entry"><input id="answer" maxlength="70" placeholder="Type your answer" autocomplete="off" spellcheck="false" aria-label="Your answer" autocorrect="off"><button class="go" type="submit" aria-label="Lock in">✓</button></div>
+   <div class="entry"><input id="answer" maxlength="70" placeholder="Type your answer" autocomplete="off" spellcheck="false" aria-label="Your answer" enterkeyhint="send" aria-describedby="question hint" autocorrect="off"><button class="go" type="submit" aria-label="Lock in">✓</button></div>
    <div class="foot"><button type="button" id="pass">Pass</button><span id="cpu"></span></div>
   </div>
  </form>
- <section id="payoff" hidden><small id="reason"></small><strong id="bucket"></strong><div id="correct"></div><button type="button" id="next" aria-label="Next possession">Next <kbd>Enter</kbd></button></section>
+ <section id="payoff" aria-live="polite" hidden><small id="reason"></small><strong id="bucket"></strong><div id="correct"></div><button type="button" id="next" aria-label="Next possession">Next <kbd>Enter</kbd></button></section>
  <section id="printer" hidden><small>SCRIPT DEPT.</small><p></p></section>
  <section id="replay" hidden><b>● &nbsp; REPLAY</b><button id="close" class="alt">Back</button></section>
  <div id="overlay" hidden>

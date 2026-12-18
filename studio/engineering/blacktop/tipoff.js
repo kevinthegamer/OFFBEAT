@@ -39,6 +39,19 @@ canvas.addEventListener('webglcontextlost',()=>{
 })
 let tape=[],highlight=[],playing=false,reviewTime=0,paused=false,practice=false
 let target=11,game,view,keys=new Set(),stick=null,tx=0,tz=0,hold=false,shot=false,cross=false,touch=matchMedia('(pointer:coarse)').matches
+// Some phone keyboards pan or shrink the visual viewport while the layout stays full height.
+const viewport=window.visualViewport
+function fitQuiz(){
+ const height=viewport?.height??innerHeight
+ const compact=height<290||height<innerHeight-70
+ document.body.classList.toggle('keyboard',compact)
+ $('trivia').style.setProperty('--visible-height',height+'px')
+ $('trivia').style.setProperty('--visible-top',(viewport?.offsetTop??0)+'px')
+}
+viewport?.addEventListener('resize',fitQuiz)
+viewport?.addEventListener('scroll',fitQuiz)
+window.addEventListener('resize',fitQuiz)
+fitQuiz()
 function flush(){
  keys.clear();stick=null;tx=tz=0;hold=shot=cross=false
  $('stick').firstElementChild.style.transform=''
@@ -64,7 +77,7 @@ function event(name){
     type==='steal'?'Get it right to take possession.':game.side?(!level||(level===1&&game.attempt.holding)?'You are on him. Any correct answer stops this shot.':'Beat '+game.rival.name+' to the answer to force a miss.'):
     level===2?look+'. Beat '+game.rival.name+' to the answer to score.':'Any correct answer scores.')
   $('answer').inputMode=q.tolerance?'numeric':'text'
-  $('answer').value='';show('trivia',true)
+  $('answer').value='';show('trivia',true);$('trivia').scrollTop=0
   $('answer').focus({preventScroll:true})
   if(touch)requestAnimationFrame(()=>{
    if(game.mode==='quiz'&&!paused&&[document.body,$('shoot'),$('cross')].includes(document.activeElement))

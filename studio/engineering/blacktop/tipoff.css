@@ -4,7 +4,7 @@
 :root{--gold:#ffd52a;--cream:#fff0cf;--ink:#130f18;--teal:#4ce8ce;--red:#ff7741;--edge:clamp(15px,2.7vw,60px);color:var(--cream);font:clamp(15px,2.25vmin,28px)/1.14 Body,Arial,sans-serif;background:var(--ink);color-scheme:dark;user-select:none}
 *{box-sizing:border-box}
 html,body,#shell,#court,#grade{margin:0;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-body{touch-action:none}
+body{touch-action:manipulation;--edge:max(clamp(15px,2.7vw,60px),env(safe-area-inset-left),env(safe-area-inset-right))}
 #court{display:block}
 #grade{pointer-events:none;background:transparent}
 body[data-page="title"] #shell{background:linear-gradient(90deg,#170d20df,#220f2055 35%,transparent 62%),linear-gradient(0deg,#1e122157,transparent 28%)}
@@ -32,6 +32,7 @@ h1{font:7.22em/.99 Poster;letter-spacing:-.037em;-webkit-text-stroke:.071em #190
 h1 b{display:block;color:var(--gold);font-size:1.155em}
 h1:after{content:"";position:absolute;left:-.05em;right:0;bottom:-.11em;height:.11em;background:var(--gold);clip-path:polygon(0 0,79% 14%,100% 72%,78% 66%,89% 98%,10% 55%,0 100%,7% 32%)}
 .tag{font:max(13px,1.16em) Cond;text-transform:uppercase;letter-spacing:.049em;text-shadow:0 2px 4px #18121a}
+.actions button,.setup button,.pick button{min-width:44px;min-height:44px}
 .actions,.setup{display:flex;align-items:stretch;gap:.5em;margin-top:1.35em}
 .actions{font-size:max(13px,1.12em)}
 .go,.alt{display:inline-flex;align-items:center;justify-content:center;gap:1.12em;text-transform:uppercase;background:var(--gold);color:#17111b;font:1.43em/1 Poster;letter-spacing:.015em;transform:skew(-8deg);padding:.61em 1.13em .62em;box-shadow:.14em .17em #130c18}
@@ -39,7 +40,7 @@ h1:after{content:"";position:absolute;left:-.05em;right:0;bottom:-.11em;height:.
 .alt{font:1.03em Cond;color:var(--cream);background:#150e1aef;letter-spacing:.05em;padding:.6em 1.2em}
 .go:hover,.alt:hover{background:var(--cream);color:var(--ink)}
 .setup{font:max(13px,1.1em) Cond;letter-spacing:.02em;gap:1em;margin-top:.35em;text-shadow:0 2px 3px #130e14}
-.setup button{text-transform:uppercase;text-shadow:inherit;min-height:max(40px,2.5em)}
+.setup button{text-transform:uppercase;text-shadow:inherit;min-height:max(44px,2.5em)}
 .setup i{align-self:center;height:1em;width:2px;background:var(--gold);transform:skew(-12deg)}
 body:not([data-page="title"]) #brand{left:auto;right:calc(var(--edge) + 6.3rem);font-size:1.23rem;top:calc(max(3.6vh,env(safe-area-inset-top)) + .18rem)}
 #scoring{left:var(--edge);font:1.58rem/1 Poster;transform:skew(-10deg)}
@@ -59,11 +60,11 @@ kbd{font:.87em Cond;background:#130e18f5;padding:.18em .47em;box-shadow:0 .12em 
 #radar{width:8.22em;background:#170e1bc9;border:1px solid #ffeacf6b}
 #read,#reason,#replay>b,#flash{font:1.08em Cond;text-transform:uppercase;transform:skew(-9deg);padding:.25em .65em;letter-spacing:.05em;color:var(--ink);background:var(--gold)}
 #flash{position:absolute;left:50%;bottom:11%;transform:translateX(-50%) skew(-7deg);background:var(--ink);color:var(--cream);white-space:nowrap}
-#stick,#touch button{position:absolute;bottom:6vh;touch-action:none;display:grid;place-items:center;background:#1c1424a1;border:2px solid #fff2cb99;border-radius:100%}
-#stick{left:6vw;width:7.3em;height:7.3em}
+#stick,#touch button{position:absolute;bottom:max(6vh,env(safe-area-inset-bottom));touch-action:none;display:grid;place-items:center;background:#1c1424a1;border:2px solid #fff2cb99;border-radius:100%}
+#stick{left:max(6vw,env(safe-area-inset-left));width:7.3em;height:7.3em}
 #stick span{width:42%;aspect-ratio:1;border-radius:50%;background:#fff1d8d4}
-#touch button{right:6vw;font:1.14em Cond;text-transform:uppercase;width:4.62em;height:4.62em;background:var(--gold);border-color:#2c1925;color:#1a1422;box-shadow:0 4px #180e1a88}
-#touch #cross{right:calc(7vw + 5.4em);bottom:4vh;font-size:1em;color:var(--cream);background:#1c1224d5;border:2px solid #ffefcc9c}
+#touch button{right:max(6vw,env(safe-area-inset-right));font:1.14em Cond;text-transform:uppercase;width:4.62em;height:4.62em;background:var(--gold);border-color:#2c1925;color:#1a1422;box-shadow:0 4px #180e1a88}
+#touch #cross{right:calc(max(7vw,env(safe-area-inset-right)) + 5.4em);bottom:max(4vh,env(safe-area-inset-bottom));font-size:1em;color:var(--cream);background:#1c1224d5;border:2px solid #ffefcc9c}
 #touch button:active{filter:brightness(1.4)}
 #trivia,#panel{background:#150f1af7;box-shadow:6px 7px #31142366;animation:enter .2s ease-out;z-index:5}
 #trivia{position:absolute;right:4vw;top:50%;translate:0 -50%;width:min(41vw,30em);border-bottom:.26em solid #ff6e39}
@@ -74,14 +75,14 @@ kbd{font:.87em Cond;background:#130e18f5;padding:.18em .47em;box-shadow:0 .12em 
 .inside{padding:1.35em}
 .inside small,#panel small{font:1.04em Cond;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
 h2{font:2.04em/1.11 Cond;margin:.27em 0}
-#hint,#cpu{color:#dfc7b8;font-size:.94em}
+#hint,#cpu{color:#dfc7b8;font-size:max(13px,.94em)}
 .entry{margin-top:1.1em;gap:.4em}
-#answer{min-width:0;flex:1;background:var(--cream);color:var(--ink);padding:.64em;font:1.24em Body;user-select:text}
-.entry button{align-self:stretch;padding:.42em .93em;transform:none}
+#answer{min-width:0;min-height:44px;flex:1;background:var(--cream);color:var(--ink);padding:.64em;font:1.24em Body;user-select:text}
+.entry button{min-width:44px;align-self:stretch;padding:.42em .93em;transform:none}
 #answer:focus{outline:2px solid var(--gold)}
-#answer::placeholder{color:#786760}
-.foot{margin-top:.69em}
-#pass{font:1em Cond;text-decoration:underline;text-transform:uppercase;padding:.21em 0}
+#answer::placeholder{color:#69544a;opacity:1}
+.foot{margin-top:.3em}
+#pass{font:max(14px,1em) Cond;min-width:52px;min-height:44px;text-decoration:underline;text-transform:uppercase;padding:.21em 0}
 #payoff{position:absolute;bottom:6%;left:50%;translate:-50% 0;display:flex;align-items:center;flex-direction:column;white-space:nowrap;animation:enter .18s ease-out}
 #bucket{font:3.65em/1 Poster;transform:skew(-9deg);text-transform:uppercase;text-shadow:.06em .06em #160e1b;-webkit-text-stroke:.065em #170e18;paint-order:stroke fill;margin:.09em}
 #correct{font:1.1em Cond;background:var(--ink);padding:.18em .7em}
@@ -97,7 +98,7 @@ h2{font:2.04em/1.11 Cond;margin:.27em 0}
 #copy{margin:.9em 0;line-height:1.34}
 #copy p{margin-bottom:.55em}
 #copy b{font:1.1em Cond;color:var(--gold)}
-#panel button{margin:.22em .31em .19em 0;box-shadow:none}
+#panel button{min-height:44px;margin:.22em .31em .19em 0;box-shadow:none}
 #panel .alt{background:#453442}
 /* The rival lower third follows the defender's side of the court. */
 #rivals{position:absolute;right:max(4.6vw,env(safe-area-inset-right));bottom:max(6.5vh,env(safe-area-inset-bottom));font-size:min(2.18vh,1.57vw);text-transform:uppercase;transform:skewX(-9deg);filter:drop-shadow(.2em .25em 0 #160c1ba8)}
@@ -170,7 +171,7 @@ body[data-result=turnover] #bucket,body[data-result=miss] #bucket{color:#dfc7b8}
  #stick{left:3vw;width:6.4em;height:6.4em}
  #touch button{right:3vw}
  #touch #cross{right:6vw;bottom:calc(6vh + 6.5em)}
- #bugs{bottom:1.5vh}
+ #bugs{bottom:max(1.5vh,env(safe-area-inset-bottom))}
 }
 @media(max-height:550px){
  :root{font-size:clamp(12px,3.33vh,16px)}
@@ -183,7 +184,7 @@ body[data-result=turnover] #bucket,body[data-result=miss] #bucket{color:#dfc7b8}
  #payoff{font-size:.85em}
  #stick{height:6.25em;width:6.25em}
 }
-@media(max-height:325px){#trivia{top:0;bottom:auto;width:94vw;translate:none}#trivia .inside{padding:.6em}#trivia h2{font-size:1.27em}.entry{margin-top:.4em}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width:430px){
@@ -228,7 +229,7 @@ body:not([data-page="title"]) #scoring>div{
 }
 #scoring>div span{padding:.08em 1.1em .07em .54em;transform:skew(-5deg)}
 #scoring b{background:repeating-linear-gradient(-6deg,#ffef4800 0 2px,#ac720d18 2px 3px),#ffd523;padding:.14em .52em;transform:skew(-4deg);min-width:2.29em}
-#scoring small{margin:0 auto;background:#18131dd6;width:88%;font-size:.45em}
+#scoring small{margin:0 auto;background:#18131df2;width:92%;font-size:max(12px,.48em)}
 #bugs #radar{width:6.9em;background:#130d1ae0;border:0;border-bottom:2px solid #fed126}
 #bugs #read{font-size:.98rem;transform:skew(-12deg)}
 @media(min-width:750px) and (min-height:500px){
@@ -249,7 +250,43 @@ body:not([data-page="title"]) #scoring>div{
 .pick button:disabled{opacity:.28;cursor:default}
 #kingMode[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:.22em}
 @media(max-aspect-ratio:1/1){
- #home .actions{font-size:min(3.82vw,2vh)}
- #home .setup{font-size:min(4vw,2.1vh);gap:.67em}
+ #home .actions{font-size:max(13px,min(3.82vw,2vh))}
+ #home .setup{font-size:max(13px,min(4vw,2.1vh));gap:.67em}
 }
 #ladder{font-size:.92em;line-height:1.5}
+
+/* Keep the quiz clear of the score and the pause control on short phones. */
+@media(max-height:500px) and (orientation:landscape){
+ #trivia{top:calc(max(3.6vh,env(safe-area-inset-top)) + 50px);bottom:auto;translate:none;
+  right:var(--edge);width:min(66vw,31em);max-height:calc(100dvh - max(3.6vh,env(safe-area-inset-top)) - 54px - env(safe-area-inset-bottom))}
+ #trivia .inside{padding:.65em .9em 0}
+ #trivia h2{font-size:1.45em}
+ .entry{margin-top:.55em}
+ .foot{margin:0}
+ #home .actions{font-size:max(12px,3vh)}
+ #home .setup{font-size:13px;gap:.7em}
+ #rivalTag{font-size:max(12px,.95em)}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #home{font-size:1.61vh}
+ #rivals{font-size:10px}
+ #rivalTag{font-size:11px}
+}
+@media(max-width:380px){
+ #scoring{font-size:1.25rem}
+ #clock{font-size:1.55rem}
+}
+#trivia{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+body.keyboard #trivia{
+ top:var(--visible-top);bottom:auto;right:var(--edge);translate:none;max-height:var(--visible-height);
+ width:min(100vw - 2 * var(--edge),38rem);font-size:14px
+}
+.keyboard #trivia .stripe{font-size:15px;padding:.22em .7em}
+.keyboard #trivia .inside{padding:.4em .8em 0}
+.keyboard #trivia h2{font-size:18px;line-height:1.12;margin:.16em 0}
+.keyboard .entry{margin-top:.35em}
+.keyboard .foot{margin:0}
+@media(orientation:landscape){
+ .keyboard #trivia #category{display:none}
+ .keyboard #trivia .entry{position:sticky;bottom:0;background:var(--ink)}
+}
