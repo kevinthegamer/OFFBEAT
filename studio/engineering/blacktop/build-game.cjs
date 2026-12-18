@@ -10,11 +10,21 @@ for(const [token,i,weight] of [['ANTON',0,400],['CONDENSED',1,800],['BARLOW',2,6
 }
 css=esbuild.transformSync(css,{loader:'css',minify:true}).code
 const template=fs.readFileSync('tipoff.html','utf8').replace('/*STYLES*/',()=>css)
+function socialTags(source){
+ if(!process.env.PUBLIC_URL)return source
+ const url=new URL(process.env.PUBLIC_URL)
+ if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)
+  throw new Error('PUBLIC_URL must be the public HTTPS directory URL without credentials, search or fragment')
+ if(!url.pathname.endsWith('/'))url.pathname+='/'
+ const base=url.href.replaceAll('&','&amp;')
+ return source.replace('<!-- PUBLIC_URL -->',()=>'<meta property="og:url" content="'+base+'">')
+  .replaceAll('content="./share.jpg"',()=>'content="'+base+'share.jpg"')
+}
 function build(offline){
  const js=esbuild.buildSync({entryPoints:['tipoff.js'],bundle:true,write:false,format:'iife',
   define:{COURT_REVIEW:String(offline)},alias:{three:path.resolve(vendor+'three.module.min.js')},
   minify:true,target:'es2020'}).outputFiles[0].text
- const source=offline?template:template.replace(/<!-- REVIEW -->[^]*?<!-- END REVIEW -->/,'')
+ const source=offline?template:socialTags(template).replace(/<!-- REVIEW -->[^]*?<!-- END REVIEW -->/,'')
  const html=source.replace('/*BUNDLE*/',()=>'/* '+licenses.replaceAll('*/','* /')+' */\n'+js)
  // Normalize trailing blanks in the embedded Three shader strings.
  return html.replace(/[ \t]+$/gm,'')
@@ -22,3 +32,4 @@ function build(offline){
 fs.mkdirSync(dist,{recursive:true})
 fs.writeFileSync('Blacktop.html',build(true))
 fs.writeFileSync(path.join(dist,'index.html'),build(false))
+fs.copyFileSync('share.jpg',path.join(dist,'share.jpg'))
