@@ -45,7 +45,7 @@ function brick(c,w,h,lettering=true) {
     c.fillStyle=ink;c.fillText(text,0,y);
     c.restore();
   }
-  if(lettering)tag('BALL?',316,211,761,'#ffb057');
+  if(lettering)tag('BALL',316,211,761,'#ffb057');
   if(lettering)tag('DO YOU KNOW',154,-29,854,'#ffdb9b');
   c.restore();
   if(lettering)spray('#ffcb69',1188,124,[[0,21],[17,-48],[43,-4],[84,-66],[76,-3],[128,-33],[92,35]]);

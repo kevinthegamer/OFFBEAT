@@ -2,6 +2,8 @@ import {Match,clamp} from './run.js'
 import {frame,broadcast} from './broadcast.js'
 import {mixDesk} from './mix.js'
 import {roster} from './roster.js'
+// Update this link when the community repository moves.
+const FEEDBACK_URL='https://github.com/kevinthegamer/OFFBEAT/issues/new'
 const $=s=>document.getElementById(s)
 const show=(s,b)=>$(s).hidden=!b
 const text=(s,str)=>{if($(s).textContent!==String(str))$(s).textContent=str}
@@ -10,6 +12,7 @@ const pad=n=>String(n).padStart(2,'0')
 const KINGS="King's Court"
 let ladder=false,run=null
 const goalText=()=>run?KINGS+'  '+(run.round+1)+'/'+roster.length:'First to '+target
+$('feedback').href=FEEDBACK_URL
 const sound=mixDesk()
 function graphicsError(){
  show('loading',true)
@@ -83,21 +86,22 @@ function event(name){
   const over=Math.max(...game.score)>=game.target
   const next=over?'':'Next  /  '+(game.side?'Your ball':'Guard '+game.rival.name)
   text('correct',r?'Answer   /   '+game.attempt.q.answer+(next?'   ·   '+next:''):next)
-  $('printer').querySelector('small').textContent=game.voice?'OFFBEAT / '+game.voice.speaker.toUpperCase():game.rival.name.toUpperCase()+' #'+game.rival.number+' / ON MIC'
+  $('printer').querySelector('small').textContent=game.voice?game.voice.speaker.toUpperCase():game.rival.name.toUpperCase()+' #'+game.rival.number+' / ON MIC'
   $('printer').querySelector('p').textContent=game.note||game.quip
  }
  if(name==='end')panel()
 }
 game=new Match(Math.random,event)
-const hints=()=>'<p><b>ON OFFENSE</b> &nbsp;Move with WASD or arrows. Hold Shift to sprint. Cross with X, then press Space to shoot. Sprint into an open lane for a dunk.</p>'+
+const hints=()=>'<p><b>WIN THE GAME</b> &nbsp;Answer trivia to make shots and stop your rival. Baskets count for 2 or 3. Reach the target score first. Style points track your best run.</p>'+
+ '<p><b>ON OFFENSE</b> &nbsp;Move with WASD or arrows. Hold Shift to sprint. Cross with X, then press Space to shoot. Sprint into an open lane for a dunk.</p>'+
  '<p><b>ON DEFENSE</b> &nbsp;You guard '+game.rival.name+' in first person. Move in, hold Space to contest or tap X when the ball is low to steal.</p>'+
- '<p><b>ON YOUR PHONE</b> &nbsp;Drag the stick to move. Push to the edge to sprint. Use the two buttons for each side.</p>'+
+ '<p><b>ON YOUR PHONE</b> &nbsp;Drag the stick to move. Push to the edge to sprint. Tap Shoot to get a question. On defense, hold Contest or tap Steal.</p>'+
  '<p><b>ON THE CLOCK</b> &nbsp;14 seconds to shoot. Type within 30 seconds. Open looks give easier questions. On guarded or deep shots, beat '+game.rival.name+'’s answer. Deep cuts earn extra style.</p>'
 function panel(){
  paused=true;flush()
  const home=game.mode==='title',end=game.mode==='over'
  show('overlay',true)
- text('eyebrow',home?'Offbeat TV   /   Blacktop':end?'Final score   /   '+game.score.join('  –  '):practice?'Free court':goalText())
+ text('eyebrow',home?'Do You Know Ball':end?'Final score   /   '+game.score.join('  –  '):practice?'Free court':goalText())
  const won=game.score[0]>game.score[1],last=!!run&&run.round===roster.length-1
  if(end&&run)run.next=won?(last?0:run.round+1):0
  text('heading',home?'How to play':end?(run?(won?(last?'Crowned':'You beat '+game.rival.name):game.rival.name+' holds court'):won?'You win':game.rival.name+' wins'):'Time out')
@@ -201,7 +205,7 @@ onkeydown=e=>{
  if(code==='KeyM'&&!e.repeat)$('sound').click()
  if(paused)return
  if(game.mode==='title'){
-  if(code==='Enter'&&!e.repeat&&e.target.tagName!=='BUTTON')start()
+  if(code==='Enter'&&!e.repeat&&!e.target.closest('button,a'))start()
   if((code==='ArrowLeft'||code==='ArrowRight')&&!e.repeat&&!ladder){
    e.preventDefault();pickRival(code==='ArrowLeft'?-1:1)
    if(e.target.tagName==='BUTTON')$('play').focus({preventScroll:true})
@@ -265,7 +269,7 @@ function hud(){
  const edge=playing||paused?'':game.edge
  if(document.body.dataset.edge!==edge)document.body.dataset.edge=edge
  sound.mood(paused?'paused':playing?'dead':mode)
- show('hud',!home&&!playing);show('brand',!playing)
+ show('hud',!home&&!playing);show('brand',home&&!playing);show('feedback',home&&!playing)
  show('home',home&&!playing);show('pause',!home&&!playing)
  show('sound',!playing)
  show('clock',live);show('keys',live&&!touch);show('bugs',live)
