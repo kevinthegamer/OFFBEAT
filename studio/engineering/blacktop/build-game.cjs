@@ -14,7 +14,8 @@ function build(offline){
  const js=esbuild.buildSync({entryPoints:['tipoff.js'],bundle:true,write:false,format:'iife',
   define:{COURT_REVIEW:String(offline)},alias:{three:path.resolve(vendor+'three.module.min.js')},
   minify:true,target:'es2020'}).outputFiles[0].text
- const html=template.replace('/*BUNDLE*/',()=>'/* '+licenses.replaceAll('*/','* /')+' */\n'+js)
+ const source=offline?template:template.replace(/<!-- REVIEW -->[^]*?<!-- END REVIEW -->/,'')
+ const html=source.replace('/*BUNDLE*/',()=>'/* '+licenses.replaceAll('*/','* /')+' */\n'+js)
  // Normalize trailing blanks in the embedded Three shader strings.
  return html.replace(/[ \t]+$/gm,'')
 }

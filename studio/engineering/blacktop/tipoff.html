@@ -32,7 +32,7 @@
   </div>
   <div class="tag">Shoot. Answer trivia to score.</div>
   <div id="rivals" role="group" aria-label="Choose your rival">
-   <small><span id="rivalLabel">Tonight&rsquo;s rival</span> <span id="lineup" aria-hidden="true"></span></small>
+   <small><span id="rivalLabel">Computer rival</span> <span id="lineup" aria-hidden="true"></span></small>
    <div class="pick">
     <button id="rivalPrev" aria-label="Previous rival" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 20 24"><path fill="currentColor" d="M16 1L3 12l13 11V16l-5-4 5-4Z"/></svg></button>
     <div class="who" aria-live="polite" aria-atomic="true">
@@ -42,8 +42,11 @@
     <button id="rivalNext" aria-label="Next rival" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 20 24"><path fill="currentColor" d="M4 1L17 12 4 23V16l5-4-5-4Z"/></svg></button>
    </div>
   </div>
-  <div class="actions"><button id="play" class="go">Play 1v1 <b>»</b></button><button id="help" class="alt">How to play</button></div>
-  <div class="setup"><button id="target" title="Change winning score">First to 11</button><i></i><button id="kingMode" aria-pressed="false">King’s Court</button><i></i><button id="practice">Free court</button></div>
+  <div class="actions"><button id="play" class="go">Play solo <b>»</b></button><button id="help" class="alt">How to play</button></div>
+  <div id="solo">First to 5 <span aria-hidden="true">/</span> <strong id="personal">Best style 0</strong></div>
+  <!-- REVIEW -->
+  <div class="setup" hidden><button id="target" title="Change winning score">First to 11</button><i></i><button id="kingMode" aria-pressed="false">King’s Court</button><i></i><button id="practice">Free court</button></div>
+  <!-- END REVIEW -->
  </section>
  <section id="hud" hidden>
   <div id="scoring">

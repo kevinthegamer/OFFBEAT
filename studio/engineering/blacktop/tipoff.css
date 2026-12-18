@@ -39,6 +39,9 @@ h1:after{content:"";position:absolute;left:-.05em;right:0;bottom:-.11em;height:.
 .go b{font:1.58em/.5 Cond}
 .alt{font:1.03em Cond;color:var(--cream);background:#150e1aef;letter-spacing:.05em;padding:.6em 1.2em}
 .go:hover,.alt:hover{background:var(--cream);color:var(--ink)}
+#solo{display:flex;align-items:center;gap:.75em;margin-top:.8em;padding:.3em .8em;transform:skew(-7deg);background:#170f1dec;
+ font:clamp(14px,1.1em,23px) Cond;letter-spacing:.06em;text-transform:uppercase}
+#solo span,#personal{color:var(--gold)}
 .setup{font:max(13px,1.1em) Cond;letter-spacing:.02em;gap:1em;margin-top:.35em;text-shadow:0 2px 3px #130e14}
 .setup button{text-transform:uppercase;text-shadow:inherit;min-height:max(44px,2.5em)}
 .setup i{align-self:center;height:1em;width:2px;background:var(--gold);transform:skew(-12deg)}
