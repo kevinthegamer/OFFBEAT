@@ -1,7 +1,9 @@
 @font-face{font-display:swap;font-family:Poster;src:url(ANTON) format('woff2')}
 @font-face{font-display:swap;font-family:Cond;src:url(CONDENSED) format('woff2')}
 @font-face{font-display:swap;font-family:Body;src:url(BARLOW) format('woff2')}
-:root{--gold:#ffd52a;--cream:#fff0cf;--ink:#130f18;--teal:#4ce8ce;--red:#ff7741;--edge:clamp(15px,2.7vw,60px);color:var(--cream);font:clamp(15px,2.25vmin,28px)/1.14 Body,Arial,sans-serif;background:var(--ink);color-scheme:dark;user-select:none}
+:root{--gold:#ffd52a;--cream:#fff0cf;--ink:#130f18;--teal:#4ce8ce;--red:#ff7741;--edge:clamp(15px,2.7vw,60px);color:var(--cream);font:clamp(15px,2.25vmin,28px)/1.14 Cond,Arial,sans-serif;background:var(--ink);color-scheme:dark;user-select:none}
+/* Help and match text use the third font only when those screens open. */
+body[data-page]:not([data-page="title"]),#panel{font-family:Body,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body,#shell,#court,#grade{margin:0;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{touch-action:manipulation;--edge:max(clamp(15px,2.7vw,60px),env(safe-area-inset-left),env(safe-area-inset-right))}
