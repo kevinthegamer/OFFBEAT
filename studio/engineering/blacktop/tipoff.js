@@ -322,5 +322,5 @@ function animate(now){
  hud()
  requestAnimationFrame(animate)
 }
-if(location.hash==='#test')window.courtQA={get run(){return run},get game(){return game},tv,get view(){return view},get tape(){return tape}}
+if(COURT_REVIEW&&location.hash==='#test')window.courtQA={get run(){return run},get game(){return game},tv,get view(){return view},get tape(){return tape}}
 show('loading',false);requestAnimationFrame(animate)
